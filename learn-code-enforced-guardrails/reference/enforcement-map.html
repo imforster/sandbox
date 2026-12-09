@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enforcement map — Code-Enforced Guardrails</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <link rel="stylesheet" href="../assets/copy-button.css">
+</head>
+<body>
+  <main>
+    <nav class="lesson-top-nav">
+      <span class="nav-prev"></span>
+      <a class="nav-home" href="../lessons/index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <span class="nav-next"></span>
+    </nav>
+
+    <h1>Enforcement map</h1>
+    <p>Which kind of tool to reach for by rule type. Confirm the tool's current behavior in your version before relying on a row.</p>
+
+    <h2>By rule type</h2>
+    <table>
+      <thead><tr><th>Rule type</th><th>Example tools</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Banned import or text pattern in Java</td><td>Checkstyle <code>RegexpSinglelineJava</code> or <code>IllegalImport</code></td><td>A regex with a custom message. Good for one-line bans.</td></tr>
+        <tr><td>Package or module dependency in Java</td><td>ArchUnit</td><td>Architecture tests run as ordinary JUnit tests.</td></tr>
+        <tr><td>Banned import path in a web frontend</td><td>ESLint <code>no-restricted-imports</code></td><td>Supports path and glob patterns with custom messages.</td></tr>
+        <tr><td>Banned call or construct in a web frontend</td><td>ESLint <code>no-restricted-syntax</code></td><td>Matches syntax-tree selectors. Use it for bans like a specific function call.</td></tr>
+        <tr><td>Bug pattern in Java</td><td>Error Prone</td><td>Runs a set of built-in checks at compile time, each set to a severity.</td></tr>
+        <tr><td>Formatting</td><td>Spotless, Prettier</td><td>Fixes automatically, and a check mode fails the build on drift.</td></tr>
+        <tr><td>Judgment call</td><td>Prose (top layer)</td><td>Only when no tool can decide it, such as "prefer composition".</td></tr>
+      </tbody>
+    </table>
+
+    <section class="callout warning">
+      <span class="callout-title">Scope check</span>
+      <p>Every row depends on what the tool reads. Checkstyle scans its configured source directories. ESLint scans the file globs in its config. ArchUnit scans the packages you point it at. Verify the scope before counting a rule as enforced.</p>
+    </section>
+
+    <h2>Audit your own rules</h2>
+    <p>Use this table as a worksheet. For each rule in your instruction file, fill in one row:</p>
+    <table>
+      <thead><tr><th>Rule</th><th>Layer</th><th>Tool that checks it</th><th>Scope it covers</th><th>Known violations</th></tr></thead>
+      <tbody>
+        <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      </tbody>
+    </table>
+
+    <section class="callout tip">
+      <span class="callout-title">Pattern to look for</span>
+      <p>A rule written in prose and violated in the codebase is the clearest sign that prose alone is not holding. Finding violations is a count, not a verdict: check why they happened before deciding the fix.</p>
+    </section>
+  </main>
+  <script src="../assets/copy-button.js"></script>
+  <script src="/sandbox/shared/nav.js"></script>
+</body>
+</html>

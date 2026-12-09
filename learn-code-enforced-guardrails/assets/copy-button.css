@@ -1,0 +1,10 @@
+.copy-btn {
+  position: absolute; top: 8px; right: 8px;
+  font: 500 0.72rem var(--font-body);
+  color: var(--color-muted); background: var(--color-bg);
+  border: 1px solid var(--color-border); border-radius: 6px;
+  padding: 3px 8px; cursor: pointer;
+  opacity: 0; transition: opacity 0.15s;
+}
+pre:hover .copy-btn, .copy-btn:focus { opacity: 1; }
+@media (hover: none) { .copy-btn { opacity: 1; } }

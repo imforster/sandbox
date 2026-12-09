@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual review checklist — Code-Enforced Guardrails</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <link rel="stylesheet" href="../assets/copy-button.css">
+</head>
+<body>
+  <main>
+    <nav class="lesson-top-nav">
+      <span class="nav-prev"></span>
+      <a class="nav-home" href="../lessons/index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <span class="nav-next"></span>
+    </nav>
+
+    <h1>Manual review checklist</h1>
+    <p>Use this when reviewing a change, especially one written by an AI agent. Each item points back to a lesson. A "no" is a prompt to ask a question, not automatically a rejection.</p>
+
+    <h2>1. Rule placement (Lesson 1)</h2>
+    <ul class="checklist">
+      <li>Every new prose rule in an instruction file asks whether a tool could enforce it. If yes, it should come with that check, not only prose.</li>
+      <li>The change doesn't add a rule that only restates what the build already enforces.</li>
+    </ul>
+
+    <h2>2. Enforcement scope (Lesson 2)</h2>
+    <ul class="checklist">
+      <li>If the change relies on a check passing, the reviewer knows which files that check reads.</li>
+      <li>New code sits inside the directories the relevant check covers, not in a folder it skips.</li>
+      <li>Any new dependency between modules, packages, or features is one the boundary rules allow.</li>
+    </ul>
+
+    <h2>3. Error messages (Lesson 3)</h2>
+    <ul class="checklist">
+      <li>Any new or changed failing-rule message names the forbidden pattern and the replacement.</li>
+      <li>An agent with no other context could fix the code from that message alone.</li>
+    </ul>
+
+    <h2>4. Exceptions and suppressions (Lesson 4)</h2>
+    <ul class="checklist">
+      <li>Every new suppression names one rule, not "all" or a whole file.</li>
+      <li>Every suppression has a written reason a reviewer can read in the diff.</li>
+      <li>Every block-off comment has a matching re-enable, or a clear reason it runs to the end of the file.</li>
+      <li>No suppression silences a check that the build treats as an error, unless the reason is stated and reviewed.</li>
+      <li>The change fixes the root cause where possible, instead of adding another exception.</li>
+    </ul>
+
+    <h2>5. Verification (Lesson 5)</h2>
+    <ul class="checklist">
+      <li>The author or agent states the exact command it ran to verify the change.</li>
+      <li>That command covers the test type the change needs. Unit-test runs don't prove integration-covered behavior.</li>
+      <li>The report says what was not verified, not only what passed.</li>
+      <li>New tests use the naming convention the build routes correctly.</li>
+    </ul>
+
+    <h2>Agent-written changes</h2>
+    <ul class="checklist">
+      <li>The diff doesn't add a broad exception to make a failing check pass.</li>
+      <li>The change doesn't weaken a test, delete an assertion, or narrow a check's scope to get green.</li>
+      <li>The agent's summary matches the diff: no claim of verification it didn't run.</li>
+    </ul>
+
+    <section class="callout tip">
+      <span class="callout-title">Use it for trends, too</span>
+      <p>Note which items fail most often across reviews. Repeated failures in one category suggest a rule that should move up the pyramid into a check.</p>
+    </section>
+  </main>
+  <script src="../assets/copy-button.js"></script>
+  <script src="/sandbox/shared/nav.js"></script>
+</body>
+</html>

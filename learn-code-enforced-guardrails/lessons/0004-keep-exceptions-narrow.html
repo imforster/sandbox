@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 4: Keep exceptions narrow and explicit</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <link rel="stylesheet" href="../assets/copy-button.css">
+</head>
+<body>
+  <main>
+    <nav class="lesson-top-nav">
+      <a class="nav-prev" href="0003-error-messages-as-instructions.html" title="Lesson 3: Error messages as instructions">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0005-agents-prove-their-work.html" title="Lesson 5: Agents prove their work">Next</a>
+    </nav>
+
+    <h1>Keep exceptions narrow and explicit</h1>
+    <p class="lesson-meta">Time: 15 minutes. Tangible win: take one broad suppression and rewrite it so it names one rule, gives a reason, and can be reviewed.</p>
+
+    <p>Every enforced rule needs an exit for the cases it gets wrong. Without one, people delete the check. With one that is too wide, the check quietly stops applying. The Dune notes' fifth rule says any bypass should be narrow, explicit, and reviewed. This lesson shows what that looks like in practice.</p>
+
+    <section class="primary-source">
+      <span class="primary-source-label">Primary source</span>
+      <a href="https://eslint.org/docs/head/use/configure/configuration-files">ESLint: Configuration Files</a> — ESLint project. Read the sections on <code>linterOptions</code> and inline configuration (about 10 minutes). The unused-directive setting in flat config is a mechanical check on suppressions. This page tracks the development branch, so check it against the version you run.
+    </section>
+
+    <h2>Why suppressions pile up</h2>
+    <p>Most mature codebases contain suppressions. Typical forms include:</p>
+
+    <table>
+      <thead><tr><th>Mechanism</th><th>Typical form</th><th>What to look for</th></tr></thead>
+      <tbody>
+        <tr><td>Annotation, such as <code>@SuppressWarnings</code></td><td>Names one or more check IDs</td><td>Does it name one rule, or <code>"all"</code>?</td></tr>
+        <tr><td>Block comment, such as <code>CHECKSTYLE:OFF</code></td><td>Turns a check off until a matching <code>ON</code></td><td>Is there a matching <code>ON</code>? If not, the rule stays off to the end of the file.</td></tr>
+        <tr><td>Line directive, such as <code>eslint-disable-next-line</code></td><td>Silences one rule on one line</td><td>Is there a written reason after <code>--</code>?</td></tr>
+      </tbody>
+    </table>
+
+    <section class="callout warning">
+      <span class="callout-title">Pattern to notice</span>
+      <p>The most common suppression in a codebase is often for a check that the build enforces as an error. Each one turns a mechanical rule back into a request. The fix is usually to change the code, not to add another suppression.</p>
+    </section>
+
+    <h2>Before and after</h2>
+    <p>A broad suppression hides everything a future change does in that method. A narrow one says what is excused and why:</p>
+    <pre><code>// Before: silences every warning on the method
+@SuppressWarnings("all")
+void loadPlugin(String name) { ... }
+
+// After: one rule, one reason
+// Reflection-only: PluginRegistry calls this by name, so the compiler sees no caller.
+@SuppressWarnings("unused")
+void loadPlugin(String name) { ... }</code></pre>
+
+    <p>The second version is still a suppression, but a reviewer can judge it. If the reason stops holding, the check can come back.</p>
+
+    <h2>What "narrow and explicit" means</h2>
+    <ul>
+      <li><strong>Narrow:</strong> names exactly one rule, on the smallest scope (one line or member, not a whole file).</li>
+      <li><strong>Explicit:</strong> states why the rule does not apply here, in a form a reviewer can read.</li>
+      <li><strong>Reviewed:</strong> visible in the diff, so someone other than the author sees it.</li>
+    </ul>
+
+    <p>A suppression that meets all three is a deliberate exception. One that does not is a hidden gap in the check.</p>
+
+    <h2>Retrieval check</h2>
+    <div class="quiz" data-quiz>
+      <p>A file contains <code>// CHECKSTYLE:OFF ConstantName</code> near the top and no matching <code>CHECKSTYLE:ON</code>. What is the effect?</p>
+      <div class="quiz-options">
+        <button data-correct="false">Only the next line is exempt from the ConstantName check</button>
+        <button data-correct="true">The ConstantName check stays off for the rest of the file</button>
+        <button data-correct="false">Checkstyle is disabled for the whole module that contains the file</button>
+      </div>
+      <p class="quiz-feedback correct">Yes. A CHECKSTYLE:OFF comment without a matching ON runs to the end of the file. It disables only the named check, so other rules still apply. Scope is the point: the wider the off switch, the less the check protects.</p>
+      <p class="quiz-feedback incorrect">Not quite. The directive stays in effect until a matching ON or the end of the file, not just one line. It disables only the named check, and it doesn't touch the rest of the module.</p>
+    </div>
+
+    <h2>Practice</h2>
+    <ol class="checklist">
+      <li>Count suppressions in one module of your own codebase, excluding build output and test folders. Note which rule names appear most often.</li>
+      <li>Pick one suppression of an unused-code check. Decide: fix the code, narrow the suppression to one named rule, or keep it with a written reason. Write down which, and why.</li>
+      <li>Draft the wording for one reviewable exception. Include the rule name, the reason, and the condition under which the suppression should be removed.</li>
+    </ol>
+
+    <section class="ask-teacher">
+      Ask your teacher: "When is suppressing an enforced bug-pattern check actually correct, and how would a reviewer tell the difference?" Bring your reviewed exception and I'll challenge its reasoning.
+    </section>
+
+    <nav class="lesson-nav">
+      <a class="nav-prev" href="0003-error-messages-as-instructions.html" title="Lesson 3: Error messages as instructions">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0005-agents-prove-their-work.html" title="Lesson 5: Agents prove their work">Next</a>
+    </nav>
+  </main>
+  <script src="../assets/copy-button.js"></script>
+  <script src="../assets/quiz.js"></script>
+  <script src="/sandbox/shared/nav.js"></script>
+</body>
+</html>

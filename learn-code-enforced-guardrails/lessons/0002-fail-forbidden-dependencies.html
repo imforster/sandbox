@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 2: Fail forbidden dependencies mechanically</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <link rel="stylesheet" href="../assets/copy-button.css">
+</head>
+<body>
+  <main>
+    <nav class="lesson-top-nav">
+      <a class="nav-prev" href="0001-code-over-prose.html" title="Lesson 1: Code over prose">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0003-error-messages-as-instructions.html" title="Lesson 3: Error messages as instructions">Next</a>
+    </nav>
+
+    <h1>Fail forbidden dependencies mechanically</h1>
+    <p class="lesson-meta">Time: 15 minutes. Tangible win: find out what a check actually scans, and write a dependency check when none exists.</p>
+
+    <p>Lesson 1 said a rule a tool can check belongs in the base layer. This lesson looks at what "enforced" means in practice. A rule is only as strong as the places its check looks, and most codebases have a gap somewhere.</p>
+
+    <section class="primary-source">
+      <span class="primary-source-label">Primary source</span>
+      <a href="https://www.archunit.org/userguide/html/000_Index.html">ArchUnit User Guide</a> — ArchUnit project. Read the sections on writing rules with <code>noClasses()</code> and on importing classes (about 15 minutes). This is a tool for Java dependency rules.
+    </section>
+
+    <h2>Example 1: an enforced rule with a gap</h2>
+    <p>Suppose a team's rule says "never use wildcard imports," and a Checkstyle configuration enforces it with the <code>AvoidStarImport</code> check. Checkstyle's source directories are set to <code>src/main/java</code> and <code>src/test/java</code>, and the check runs in the build's <code>verify</code> phase with failures treated as errors.</p>
+
+    <p>A search of the whole repository can still find wildcard imports. Typically they sit in:</p>
+
+    <table>
+      <thead><tr><th>Location</th><th>Checked?</th></tr></thead>
+      <tbody>
+        <tr><td><code>src/main/java</code></td><td>Yes</td></tr>
+        <tr><td><code>src/test/java</code></td><td>Yes</td></tr>
+        <tr><td>Code generation templates, or other folders outside the source directories</td><td>No</td></tr>
+      </tbody>
+    </table>
+
+    <section class="callout tip">
+      <span class="callout-title">Key insight</span>
+      <p>A rule holds only where its checker looks. Before you call a rule "enforced," find out what it is enforced against. A green build can coexist with violations that the build never reads.</p>
+    </section>
+
+    <h2>Example 2: a rule with no check at all</h2>
+    <p>Suppose a rule says a core library must not depend on an enterprise add-on. A search finds no such imports today, so the rule holds by convention. Nothing stops a future commit from adding one, and no build fails when it happens.</p>
+
+    <p>An ArchUnit test turns the convention into a check. This is illustrative, with placeholder package names:</p>
+
+    <pre><code>@ArchTest
+static final ArchRule core_must_not_depend_on_enterprise =
+    noClasses()
+        .that().resideInAPackage("com.example.core..")
+        .should().dependOnClassesThat()
+        .resideInAPackage("com.example.enterprise..")
+        .because("Core code must not depend on the enterprise add-on. "
+            + "Put the extension point in core and implement it in enterprise.");</code></pre>
+
+    <p>The <code>.because(...)</code> text is the error message. It states the alternative, which matches the "error message as instruction" idea in the next lesson. The ArchUnit guide covers the exact annotations and how the test runner finds classes.</p>
+
+    <h2>Example 3: the frontend side</h2>
+    <p>ESLint's <code>no-restricted-imports</code> rule can ban imports by path or glob and attach a custom message. This example bans enterprise imports from a web app's core folder:</p>
+
+    <pre><code>"no-restricted-imports": ["error", {
+  patterns: [{
+    group: ["**/enterprise/*"],
+    message: "Core code must not import from enterprise. Use an extension point instead."
+  }]
+}]</code></pre>
+
+    <p>Check the patterns against your own path aliases before using this. Aliases can hide the real path from a simple pattern.</p>
+
+    <h2>Retrieval check</h2>
+    <div class="quiz" data-quiz>
+      <p>A team's linter bans wildcard imports and fails the build on violations, yet some files still contain them. What is the most likely explanation?</p>
+      <div class="quiz-options">
+        <button data-correct="false">The linter is turned off in CI, so the build never runs it</button>
+        <button data-correct="true">The linter only scans its configured source folders, and those files live elsewhere</button>
+        <button data-correct="false">Wildcard imports are allowed in generated code by a linter exception</button>
+      </div>
+      <p class="quiz-feedback correct">Yes. A check covers only what its configuration points it at. Files outside those folders, such as code generation templates, are never read. Before trusting a check, find out what it actually scans.</p>
+      <p class="quiz-feedback incorrect">Not quite. The check may run in the build and fail on violations. The gap is scope: it reads only its configured folders, and the violating files sit outside them.</p>
+    </div>
+
+    <h2>Practice</h2>
+    <ol class="checklist">
+      <li>Search your own repository for wildcard imports in Java files, excluding build output folders. Compare the locations with your linter's configured source folders.</li>
+      <li>Find the source directory settings in your build or lint configuration. Write down which folders the checker reads.</li>
+      <li>Pick one architecture or module-boundary rule from your instruction file. Write one sentence naming the forbidden package, one naming the allowed alternative, and the message a check should print.</li>
+    </ol>
+
+    <section class="ask-teacher">
+      Ask your teacher: "Which of my team's other prose rules could be enforced with a regex-based lint rule, and which would need ArchUnit or a similar tool?" Bring your practice answers and I'll check the scope reasoning.
+    </section>
+
+    <nav class="lesson-nav">
+      <a class="nav-prev" href="0001-code-over-prose.html" title="Lesson 1: Code over prose">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0003-error-messages-as-instructions.html" title="Lesson 3: Error messages as instructions">Next</a>
+    </nav>
+  </main>
+  <script src="../assets/copy-button.js"></script>
+  <script src="../assets/quiz.js"></script>
+  <script src="/sandbox/shared/nav.js"></script>
+</body>
+</html>

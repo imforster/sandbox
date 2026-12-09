@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 1: Code over prose</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <link rel="stylesheet" href="../assets/copy-button.css">
+</head>
+<body>
+  <main>
+    <nav class="lesson-top-nav">
+      <span class="nav-prev"></span>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0002-fail-forbidden-dependencies.html" title="Lesson 2: Fail forbidden dependencies mechanically">Next</a>
+    </nav>
+
+    <h1>Code over prose</h1>
+    <p class="lesson-meta">Time: 12 minutes. Tangible win: sort any rule from your team's agent instructions into the layer that should enforce it.</p>
+
+    <p>An AI coding agent that reads "never use wildcard imports" in its instruction file can still write one. The rule is a request, and nothing checks it. A failing build is different: the agent sees the error and has to fix the code. This lesson is about moving rules from requests to checks.</p>
+
+    <section class="primary-source">
+      <span class="primary-source-label">Primary source</span>
+      <a href="https://www.archunit.org/userguide/html/000_Index.html">ArchUnit User Guide</a> — ArchUnit project. Read the introduction (about 10 minutes). It shows how an architecture rule becomes a test that fails when violated. This is the base-layer idea applied to Java.
+    </section>
+
+    <h2>The trust pyramid</h2>
+    <p>One useful way to organize guidance for agents has three layers, strongest first:</p>
+
+    <table>
+      <thead><tr><th>Layer</th><th>What it contains</th><th>What enforces it</th></tr></thead>
+      <tbody>
+        <tr><td>Base</td><td>Architecture, directory structure, types, static analysis, lint rules</td><td>Blocks invalid code from compiling or passing CI</td></tr>
+        <tr><td>Middle</td><td>Tests, runtime checks, traces, custom CLIs</td><td>The agent proves its work</td></tr>
+        <tr><td>Top</td><td>Prose instructions and skills</td><td>Nothing mechanical. Use only for judgment calls</td></tr>
+      </tbody>
+    </table>
+
+    <section class="callout warning">
+      <span class="callout-title">Source caveat</span>
+      <p>This layering comes from a secondhand summary of Lauren Tan's talk about an internal framework called Dune. The talk and her team's figures have not been independently verified. Treat the layers as a model to test against your own codebase, not as established fact.</p>
+    </section>
+
+    <h2>The rule of thumb</h2>
+    <p>When you write a prose rule, ask whether a lint rule, type, or CI check could enforce it. If yes, enforce it and delete the prose. Prose is kept for judgment, such as "prefer composition over inheritance", where no tool can decide whether the choice was right.</p>
+
+    <pre><code>Prose (top layer):
+  "Never use wildcard imports."
+
+Enforced (base layer):
+  A build check fails on `import com.example.*;`
+  and the message says: "Import each class explicitly."</code></pre>
+
+    <section class="callout tip">
+      <span class="callout-title">Key insight</span>
+      <p>The second version also tells the agent what to do instead. A good enforced rule fails with an error message that names the correct alternative.</p>
+    </section>
+
+    <h2>Retrieval check</h2>
+    <div class="quiz" data-quiz>
+      <p>A rule says: "Core library code must not import from the enterprise add-on package." Which layer should hold it?</p>
+      <div class="quiz-options">
+        <button data-correct="false">Top layer: a line in the instruction file asking agents not to</button>
+        <button data-correct="true">Base layer: a dependency check that fails the build</button>
+        <button data-correct="false">Top layer: a skill that explains the module boundaries</button>
+      </div>
+      <p class="quiz-feedback correct">Yes. The rule is mechanical. A dependency check can catch every violating import, so no one has to remember it. Prose can still explain why the boundary exists, but the boundary itself belongs in the base layer.</p>
+      <p class="quiz-feedback incorrect">Not quite. A rule that a tool can check belongs in the base layer. Prose only reminds the agent, and reminders get skimmed or forgotten. A dependency check fails the build every time.</p>
+    </div>
+
+    <h2>Practice</h2>
+    <ol class="checklist">
+      <li>Open your team's agent instruction file (CLAUDE.md, AGENTS.md, or similar). Pick three rules: one about imports, one about architecture or module boundaries, and one judgment call.</li>
+      <li>For each rule, write the layer it belongs in and the tool that would enforce it. If you're unsure whether a tool can check it, say so.</li>
+      <li>For the import rule, write the error message a build check would print. It must name the correct alternative.</li>
+    </ol>
+
+    <section class="ask-teacher">
+      Ask your teacher: "Which rule from my instruction file should move to the base layer first, and what would the check have to look at?" Bring your three layer assignments and I'll review them.
+    </section>
+
+    <nav class="lesson-nav">
+      <span class="nav-prev"></span>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0002-fail-forbidden-dependencies.html" title="Lesson 2: Fail forbidden dependencies mechanically">Next</a>
+    </nav>
+  </main>
+  <script src="../assets/copy-button.js"></script>
+  <script src="../assets/quiz.js"></script>
+  <script src="/sandbox/shared/nav.js"></script>
+</body>
+</html>
