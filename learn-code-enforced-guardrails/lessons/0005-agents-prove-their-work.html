@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 5: Agents prove their work</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <link rel="stylesheet" href="../assets/copy-button.css">
+</head>
+<body>
+  <main>
+    <nav class="lesson-top-nav">
+      <a class="nav-prev" href="0004-keep-exceptions-narrow.html" title="Lesson 4: Keep exceptions narrow and explicit">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <span class="nav-next"></span>
+    </nav>
+
+    <h1>Agents prove their work</h1>
+    <p class="lesson-meta">Time: 15 minutes. Tangible win: for a given change, name the command that proves it works, and say what that command does not prove.</p>
+
+    <p>Lessons 1 to 4 covered the base layer: rules the build refuses. The middle layer is different. It is verification the agent runs itself, such as tests, runtime checks, and CLIs, so that it can show a change works instead of claiming it. The practical question is which proof applies to which change.</p>
+
+    <section class="primary-source">
+      <span class="primary-source-label">Primary source</span>
+      <a href="https://maven.apache.org/surefire/maven-failsafe-plugin/examples/inclusion-exclusion.html">Maven Failsafe Plugin: Inclusions and Exclusions of Tests</a> — Apache Maven project. Read the default include patterns (about 5 minutes). It explains why test class names decide which phase runs them. The example uses Maven, but the idea of routing tests by name applies to other build tools.
+    </section>
+
+    <h2>Routing proof by test type</h2>
+    <p>A common convention in Java projects splits tests into two kinds, each run by a different build phase:</p>
+    <ul>
+      <li>Unit tests, run with a command such as <code>./mvnw test -Dtest=&lt;class&gt;</code></li>
+      <li>Integration tests, named <code>IT*.java</code> or <code>*IT.java</code>, run with <code>./mvnw verify -Dit.test=&lt;class&gt;</code></li>
+    </ul>
+
+    <p>The split comes from the build. Failsafe's default patterns are <code>**/IT*.java</code>, <code>**/*IT.java</code>, and <code>**/*ITCase.java</code>, and it runs in the <code>integration-test</code> and <code>verify</code> goals. Surefire, which runs in the <code>test</code> phase, picks up ordinary test classes. A class name that matches both patterns can end up running twice, so a naming check is worth adding.</p>
+
+    <section class="callout warning">
+      <span class="callout-title">Trade-off</span>
+      <p>A green <code>test</code> run proves unit-level behavior. It does not prove anything about code paths only an integration test reaches. An agent that stops at <code>test</code> after changing a storage path has verified less than it reports.</p>
+    </section>
+
+    <h2>Matching proof to change</h2>
+    <p>The agent needs to know which command proves which claim. Three questions help:</p>
+    <ol class="checklist">
+      <li>Which test class covers the code I changed? Search for it by name.</li>
+      <li>Does that class match an integration-test pattern? If yes, <code>test</code> will not run it.</li>
+      <li>What does a passing run prove, and what remains unproven?</li>
+    </ol>
+
+    <h2>Retrieval check</h2>
+    <div class="quiz" data-quiz>
+      <p>An agent changes a storage plugin. Its only covering test is <code>PluginFlowIT.java</code>. It runs <code>./mvnw test</code> and reports success. What is the accurate claim?</p>
+      <div class="quiz-options">
+        <button data-correct="false">The change is verified, because the test phase covers all classes in the module</button>
+        <button data-correct="true">Only unit tests ran. The integration test that covers this change did not, so the change is unproven</button>
+        <button data-correct="false">The change is verified, because the test phase always runs integration tests too</button>
+      </div>
+      <p class="quiz-feedback correct">Yes. The test phase skips classes named as integration tests. The agent should run <code>./mvnw verify -Dit.test=PluginFlowIT</code> before claiming the change works, and report which command it ran.</p>
+      <p class="quiz-feedback incorrect">Not quite. The test phase runs unit tests only. A class named <code>*IT.java</code> belongs to the failsafe run in verify. The accurate claim is that unit tests passed and the integration test has not run.</p>
+    </div>
+
+    <h2>Practice</h2>
+    <ol class="checklist">
+      <li>Pick one module in your own project. List its test classes and sort them into unit and integration by name. Check that each integration name matches a default pattern.</li>
+      <li>Choose one change you might make, such as a bug fix in a service class. Write the exact command that would prove it, and one thing that command would not prove.</li>
+      <li>Find the frontend test command in your project's package file. Write down which kind of change it proves and which it does not.</li>
+    </ol>
+
+    <section class="ask-teacher">
+      Ask your teacher: "If a verification run takes 40 minutes, how should an agent decide what to run before reporting success?" Bring your change and proof plan and I'll review it.
+    </section>
+
+    <nav class="lesson-nav">
+      <a class="nav-prev" href="0004-keep-exceptions-narrow.html" title="Lesson 4: Keep exceptions narrow and explicit">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <span class="nav-next"></span>
+    </nav>
+  </main>
+  <script src="../assets/copy-button.js"></script>
+  <script src="../assets/quiz.js"></script>
+  <script src="/sandbox/shared/nav.js"></script>
+</body>
+</html>

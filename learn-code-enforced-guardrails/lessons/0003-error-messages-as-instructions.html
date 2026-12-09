@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 3: Error messages as instructions</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <link rel="stylesheet" href="../assets/copy-button.css">
+</head>
+<body>
+  <main>
+    <nav class="lesson-top-nav">
+      <a class="nav-prev" href="0002-fail-forbidden-dependencies.html" title="Lesson 2: Fail forbidden dependencies mechanically">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0004-keep-exceptions-narrow.html" title="Lesson 4: Keep exceptions narrow and explicit">Next</a>
+    </nav>
+
+    <h1>Error messages as instructions</h1>
+    <p class="lesson-meta">Time: 10 minutes. Tangible win: rewrite a failing-rule message so an agent can fix the code without a human explaining it.</p>
+
+    <p>When an agent hits a failing check, the message is the only guidance it gets at that moment. "Forbidden import" says what went wrong but not what to write instead. The agent then guesses, and a guess often copies a nearby pattern that breaks another rule.</p>
+
+    <section class="primary-source">
+      <span class="primary-source-label">Primary source</span>
+      <a href="https://eslint.org/docs/latest/rules/no-restricted-imports">ESLint: no-restricted-imports</a> — ESLint project. Read the options section on custom messages (about 5 minutes). The custom message is appended to the default error text, so write it as the replacement instruction, not a sentence that repeats the rule name.
+    </section>
+
+    <h2>Good messages already exist</h2>
+    <p>Lint and build configurations often have rules that ban a pattern and name the replacement. Two invented but typical examples:</p>
+
+    <table>
+      <thead><tr><th>Forbidden</th><th>Message the build prints</th></tr></thead>
+      <tbody>
+        <tr><td>An old date library, except its period classes</td><td>Use the standard date-time API instead of the old library. Period classes are still allowed.</td></tr>
+        <tr><td>A library's raw schema parser</td><td>Use our wrapper, <code>SchemaUtils.fromJson</code>, instead of the library method.</td></tr>
+      </tbody>
+    </table>
+
+    <section class="callout tip">
+      <span class="callout-title">Key insight</span>
+      <p>A good message has three parts: what is forbidden, what to use instead, and any exception the agent can still rely on. The date-library message includes the exception, so the agent doesn't remove a class that is still allowed.</p>
+    </section>
+
+    <h2>Compare three messages</h2>
+    <pre><code>Weak:   "Forbidden import."
+Better: "Use java.time.* instead of Joda Time."
+Best:   "Use java.time.* instead of Joda Time. Period classes are still allowed."</code></pre>
+
+    <p>The best version also covers the case where the agent is right to keep the import. It saves a round trip to a reviewer.</p>
+
+    <h2>Retrieval check</h2>
+    <div class="quiz" data-quiz>
+      <p>Which message gives an agent the most useful guidance after a failing import check?</p>
+      <div class="quiz-options">
+        <button data-correct="false">The legacy logger is not allowed. Remove this import.</button>
+        <button data-correct="true">The legacy logger is not allowed. Use the structured logger instead.</button>
+        <button data-correct="false">The legacy logger is not allowed. Check the team guide.</button>
+      </div>
+      <p class="quiz-feedback correct">Yes. It names the replacement, so the agent can fix the code in one edit. "Remove this import" leaves the agent to guess the replacement. "Check the team guide" sends it to a document it may not read.</p>
+      <p class="quiz-feedback incorrect">Not quite. The best message tells the agent what to do, not only what to avoid. Naming the structured logger gives a concrete next step. Messages that stop at "remove" or point to a document leave the agent guessing.</p>
+    </div>
+
+    <h2>Practice</h2>
+    <ol class="checklist">
+      <li>Find one rule in your lint or build configuration that bans a pattern. Note what it forbids and whether its message names a replacement.</li>
+      <li>Pick one prose rule from your agent instruction file. Write the failing message a check would print, in three parts: forbidden, replacement, and any exception.</li>
+      <li>Check the message against the test: could an agent with no other context fix the code from the message alone? If not, rewrite it.</li>
+    </ol>
+
+    <section class="ask-teacher">
+      Ask your teacher: "How long should an enforced message be before it becomes noise, and how do I keep it short enough to read in a build log?" Bring your rewritten message and I'll review it.
+    </section>
+
+    <nav class="lesson-nav">
+      <a class="nav-prev" href="0002-fail-forbidden-dependencies.html" title="Lesson 2: Fail forbidden dependencies mechanically">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0004-keep-exceptions-narrow.html" title="Lesson 4: Keep exceptions narrow and explicit">Next</a>
+    </nav>
+  </main>
+  <script src="../assets/copy-button.js"></script>
+  <script src="../assets/quiz.js"></script>
+  <script src="/sandbox/shared/nav.js"></script>
+</body>
+</html>

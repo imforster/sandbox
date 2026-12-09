@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code-Enforced Guardrails for AI-Written Code</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+  <main>
+    <div class="course-header">
+      <h1>Code-Enforced Guardrails for AI-Written Code</h1>
+      <p>Move agent rules out of prose and into checks that fail the build, and decide which trade-offs are worth making.</p>
+    </div>
+
+    <div class="section-label">Foundations</div>
+    <ul class="lesson-list">
+      <li>
+        <a class="lesson-card" href="0001-code-over-prose.html">
+          <span class="lesson-num">01</span>
+          <span class="lesson-info">
+            <span class="lesson-title">Code over prose</span>
+            <span class="lesson-desc">The trust pyramid, and how to sort a rule into the layer that enforces it.</span>
+          </span>
+          <span class="lesson-time">~12 min</span>
+        </a>
+      </li>
+      <li>
+        <a class="lesson-card" href="0002-fail-forbidden-dependencies.html">
+          <span class="lesson-num">02</span>
+          <span class="lesson-info">
+            <span class="lesson-title">Fail forbidden dependencies mechanically</span>
+            <span class="lesson-desc">How to tell what a check actually scans, and how to write a dependency check where none exists.</span>
+          </span>
+          <span class="lesson-time">~15 min</span>
+        </a>
+      </li>
+      <li>
+        <a class="lesson-card" href="0003-error-messages-as-instructions.html">
+          <span class="lesson-num">03</span>
+          <span class="lesson-info">
+            <span class="lesson-title">Error messages as instructions</span>
+            <span class="lesson-desc">Write failing-rule messages that name the forbidden pattern, the replacement, and any allowed exception.</span>
+          </span>
+          <span class="lesson-time">~10 min</span>
+        </a>
+      </li>
+      <li>
+        <a class="lesson-card" href="0004-keep-exceptions-narrow.html">
+          <span class="lesson-num">04</span>
+          <span class="lesson-info">
+            <span class="lesson-title">Keep exceptions narrow and explicit</span>
+            <span class="lesson-desc">Audit suppressions, and rewrite a broad one as a named, reviewable exception.</span>
+          </span>
+          <span class="lesson-time">~15 min</span>
+        </a>
+      </li>
+      <li>
+        <a class="lesson-card" href="0005-agents-prove-their-work.html">
+          <span class="lesson-num">05</span>
+          <span class="lesson-info">
+            <span class="lesson-title">Agents prove their work</span>
+            <span class="lesson-desc">Match each change to the verification command that proves it, and state what that command does not prove.</span>
+          </span>
+          <span class="lesson-time">~15 min</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="section-label">Reference</div>
+    <ul class="lesson-list">
+      <li>
+        <a class="lesson-card" href="../reference/glossary.html">
+          <span class="lesson-num">--</span>
+          <span class="lesson-info">
+            <span class="lesson-title">Glossary</span>
+            <span class="lesson-desc">Key terminology for this course.</span>
+          </span>
+          <span class="lesson-time">ref</span>
+        </a>
+      </li>
+      <li>
+        <a class="lesson-card" href="../reference/enforcement-map.html">
+          <span class="lesson-num">--</span>
+          <span class="lesson-info">
+            <span class="lesson-title">Enforcement map</span>
+            <span class="lesson-desc">Which tool enforces which rule type, and a worksheet to audit your own rules.</span>
+          </span>
+          <span class="lesson-time">ref</span>
+        </a>
+      </li>
+      <li>
+        <a class="lesson-card" href="../reference/review-checklist.html">
+          <span class="lesson-num">--</span>
+          <span class="lesson-info">
+            <span class="lesson-title">Manual review checklist</span>
+            <span class="lesson-desc">A checklist for reviewing changes, especially agent-written ones, drawn from all five lessons.</span>
+          </span>
+          <span class="lesson-time">ref</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="resources-link">
+      <p><strong>Course:</strong> Code-Enforced Guardrails for AI-Written Code. The layering model comes from a secondhand summary of a talk about the Dune framework, which has not been independently verified.</p>
+      <p style="color: var(--color-muted); font-size: 0.85rem; margin-top: 0.5rem;">Total course time: ~67 minutes · 5 lessons · Interactive checks in each lesson</p>
+    </div>
+  </main>
+  <script src="/sandbox/shared/nav.js"></script>
+</body>
+</html>
