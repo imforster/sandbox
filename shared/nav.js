@@ -270,6 +270,7 @@
       { text: 'Cadence + Go', href: '/sandbox/learn-cadence-go/' },
       { text: 'chezmoi', href: '/sandbox/learn-chezmoi/' },
       { text: 'Cloudflare Workers', href: '/sandbox/learn-cloudflare/' },
+      { text: 'Code-Enforced Guardrails', href: '/sandbox/learn-code-enforced-guardrails/' },
       { text: 'Codex', href: '/sandbox/learn-codex/' },
       { text: 'Devin', href: '/sandbox/learn-devin/' },
       { text: 'Flink Connectors', href: '/sandbox/learn-flink-connectors/' },
