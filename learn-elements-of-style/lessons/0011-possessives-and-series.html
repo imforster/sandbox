@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 11: Possessives and series</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <link rel="stylesheet" href="../assets/copy-button.css">
+</head>
+<body>
+  <main>
+    <nav class="lesson-top-nav">
+      <a class="nav-prev" href="0010-paragraphs-and-topic-sentences.html" title="Begin each paragraph with a topic sentence">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0012-parenthetic-commas.html" title="Enclose parenthetic expressions between commas">Next</a>
+    </nav>
+
+    <h1>Lesson 11: Possessives and series</h1>
+    <p class="lesson-meta">Time: 10 minutes. Tangible win: apply two small punctuation rules consistently across a whole doc.</p>
+
+    <p>Two small rules cause a surprising share of distracting punctuation in technical docs: the apostrophe in possessives and the comma in lists. Both are Strunk's first rules, and both are easy to check mechanically.</p>
+
+    <section class="primary-source">
+      <span class="primary-source-label">Primary source</span>
+      <a href="https://www.gutenberg.org/ebooks/37134">The Elements of Style (1918)</a> — William Strunk Jr. Read Rules 1 and 2 (about 2 minutes).
+    </section>
+
+    <h2>Rule 1: the possessive singular takes 's</h2>
+    <p>Strunk: "Form the possessive singular of nouns by adding 's. Follow this rule whatever the final consonant." His examples: <em>Charles's friend</em>, <em>Burns's poems</em>, <em>the witch's malice</em>. The pronoun possessives <em>hers, its, theirs, yours</em> take no apostrophe.</p>
+    <pre><code>the process's exit code        the class's constructor
+the bus's address              the cluster's nodes
+It restarts when its config changes.   (its = possessive; it's = it is)</code></pre>
+    <p>Strunk notes exceptions for ancient proper names ending in -es or -is, which are better rewritten ("the heel of Achilles"). You are unlikely to meet them in a design doc.</p>
+
+    <h2>Rule 2: a comma after each term in a series, except the last</h2>
+    <p>Strunk: "In a series of three or more terms with a single conjunction, use a comma after each term except the last": <em>red, white, and blue</em>; <em>He opened the letter, read it, and made a note of its contents.</em> That means a comma before the "and". (He keeps the last comma out of business names such as <em>Brown, Shipley &amp; Co.</em>)</p>
+    <pre><code>The tool reads the manifest, resolves the plugins, and writes the lockfile.
+Supported formats: Parquet, ORC, and Avro.</code></pre>
+    <p>The practical gain is consistency. Whatever you pick, apply it everywhere in the doc.</p>
+
+    <h2>Retrieval check</h2>
+
+    <div class="quiz" data-quiz>
+      <p>Which sentence is punctuated correctly?</p>
+      <div class="quiz-options">
+        <button data-correct="true">The process's exit code is logged.</button>
+        <button data-correct="false">The process' exit code is logged.</button>
+        <button data-correct="false">The processes exit code is logged.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. Strunk: add 's to a singular noun whatever its final consonant.</p>
+      <p class="quiz-feedback incorrect">Only the first adds 's to the singular noun. The second leaves off the s; the third is a plural with no possessive.</p>
+    </div>
+
+
+    <div class="quiz" data-quiz>
+      <p>Which is correct?</p>
+      <div class="quiz-options">
+        <button data-correct="false">The service restarts when its' config changes.</button>
+        <button data-correct="true">The service restarts when its config changes.</button>
+        <button data-correct="false">The service restarts when it's config changes.</button>
+      </div>
+      <p class="quiz-feedback correct">Right: 'its' is a possessive pronoun and has no apostrophe.</p>
+      <p class="quiz-feedback incorrect">Strunk lists its among the pronominal possessives with no apostrophe. 'It's' means 'it is'.</p>
+    </div>
+
+
+    <div class="quiz" data-quiz>
+      <p>Which sentence follows Rule 2?</p>
+      <div class="quiz-options">
+        <button data-correct="false">The tool reads the manifest, resolves the plugins and writes the lockfile.</button>
+        <button data-correct="true">The tool reads the manifest, resolves the plugins, and writes the lockfile.</button>
+        <button data-correct="false">The tool reads the manifest resolves the plugins, and writes the lockfile.</button>
+      </div>
+      <p class="quiz-feedback correct">Right: a comma after each term except the last, including the one before 'and'.</p>
+      <p class="quiz-feedback incorrect">Strunk's pattern puts a comma after every term but the last. Only the second sentence does.</p>
+    </div>
+
+
+    <h2>Practice</h2>
+    <ol class="checklist">
+      <li>Search a doc for "s'" and "'s". Check each is a true possessive and ends in 's for singulars.</li>
+      <li>Search for "it's": is it always "it is"?</li>
+      <li>Find three lists of three or more items. Check the comma before "and".</li>
+      <li>Paste any you were unsure of in the chat.</li>
+    </ol>
+
+    <section class="ask-teacher">
+      Not sure whether a noun is singular or plural? Paste the sentence and ask. Terms: <a href="../reference/glossary.html">glossary</a>.
+    </section>
+
+    <nav class="lesson-nav">
+      <a class="nav-prev" href="0010-paragraphs-and-topic-sentences.html" title="Begin each paragraph with a topic sentence">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0012-parenthetic-commas.html" title="Enclose parenthetic expressions between commas">Next</a>
+    </nav>
+  </main>
+  <script src="../assets/copy-button.js"></script>
+  <script src="../assets/quiz.js"></script>
+  <script src="/sandbox/shared/nav.js"></script>
+</body>
+</html>

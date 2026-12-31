@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 3: Fix run-on sentences and comma splices</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <link rel="stylesheet" href="../assets/copy-button.css">
+</head>
+<body>
+  <main>
+    <nav class="lesson-top-nav">
+      <a class="nav-prev" href="0002-use-the-active-voice.html" title="Use the active voice">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0004-loose-sentence-chains.html" title="Break up chains of loose sentences">Next</a>
+    </nav>
+
+    <h1>Lesson 3: Fix run-on sentences and comma splices</h1>
+    <p class="lesson-meta">Time: 12 minutes. Tangible win: repair five comma splices in a design doc and name the relationship each one expresses.</p>
+
+    <p>A run-on sentence squeezes two complete statements together with the wrong glue: a bare comma (a comma splice) or nothing at all (a fused sentence). Readers have to stop and work out where one thought ends. Design docs do this constantly when we explain a cause or a consequence. Strunk's Rules 4 and 5 give you four reliable ways to join clauses.</p>
+
+    <section class="primary-source">
+      <span class="primary-source-label">Primary source</span>
+      <a href="https://www.gutenberg.org/ebooks/37134">The Elements of Style (1918)</a> — William Strunk Jr. Read Rule 5, "Do not join independent clauses by a comma", and the first half of Rule 4 (about 5 minutes).
+    </section>
+
+    <h2>The rule</h2>
+    <p>An <strong>independent clause</strong> is a group of words that could stand alone as a sentence. Strunk: if two such clauses are not joined by a conjunction, "the proper mark of punctuation is a semicolon." Strunk's own name is "joining independent clauses by a comma"; "run-on" and "comma splice" are the common labels for the same fault.</p>
+
+    <h2>Four ways to fix it</h2>
+    <p>Take a design-doc splice: <em>The cache is stale, we must refresh it before release.</em></p>
+    <table>
+      <thead><tr><th>Fix</th><th>Result</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td>Semicolon</td><td>The cache is stale; we must refresh it before release.</td><td>Closely related statements (Strunk's favourite: cause and consequence)</td></tr>
+        <tr><td>Period</td><td>The cache is stale. We must refresh it before release.</td><td>Relation is loose, or the sentences are long</td></tr>
+        <tr><td>Comma + conjunction (Rule 4)</td><td>The cache is stale, so we must refresh it before release.</td><td>You want the link named</td></tr>
+        <tr><td>Subordinate clause</td><td>Because the cache is stale, we must refresh it before release.</td><td>One clause is the reason for the other</td></tr>
+      </tbody>
+    </table>
+    <p>Strunk judges the semicolon form better than the other two he compares because it "suggests the close relationship between the two statements" and is "briefer and therefore more forcible".</p>
+
+    <section class="callout warning">
+      <span class="callout-title">The adverb trap</span>
+      <p>Words like <em>however, therefore, thus, then, besides, accordingly</em> are adverbs, not conjunctions. Strunk: when the second clause begins with one, "the semicolon is still required." So: <em>The API is fast; however, it lacks pagination.</em> Not a comma before "however".</p>
+    </section>
+
+    <h2>Fused sentences</h2>
+    <p>The same repair works with no punctuation at all: <em>The migration finished the dashboards still show old data.</em> Choose any of the four fixes above. The giveaway is that you can put a period in the middle and both halves stand alone.</p>
+
+    <section class="callout">
+      <span class="callout-title">One exception</span>
+      <p>Strunk allows a comma for very short clauses of the same form, like "Man proposes, God disposes." In design docs this is rare. If in doubt, use the semicolon.</p>
+    </section>
+
+    <h2>Retrieval check</h2>
+
+    <div class="quiz" data-quiz>
+      <p>Which sentence is punctuated correctly?</p>
+      <div class="quiz-options">
+        <button data-correct="false">The build passed, therefore we can merge the change.</button>
+        <button data-correct="true">The build passed; therefore, we can merge the change.</button>
+        <button data-correct="false">The build passed therefore, we can merge the change.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. 'Therefore' is an adverb, so the clauses need a semicolon.</p>
+      <p class="quiz-feedback incorrect">Strunk: an adverb such as <em>therefore</em> or <em>thus</em> does not join clauses, so the semicolon is still required. Only the second option has it.</p>
+    </div>
+
+
+    <div class="quiz" data-quiz>
+      <p>Which is a comma splice?</p>
+      <div class="quiz-options">
+        <button data-correct="false">The queue is full, so the producer blocks on writes.</button>
+        <button data-correct="true">The queue is full, the producer blocks on writes.</button>
+        <button data-correct="false">The queue is full; the producer blocks on writes.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. Two complete clauses, no conjunction, a comma only.</p>
+      <p class="quiz-feedback incorrect">The first has a conjunction (so) after the comma, and the third uses a semicolon. Only the second joins complete clauses with a bare comma.</p>
+    </div>
+
+
+    <div class="quiz" data-quiz>
+      <p>Why does Strunk prefer the semicolon form in his examples?</p>
+      <div class="quiz-options">
+        <button data-correct="true">It is briefer and signals a close relationship.</button>
+        <button data-correct="false">It is easier to read aloud in a meeting.</button>
+        <button data-correct="false">It avoids any need for conjunction words.</button>
+      </div>
+      <p class="quiz-feedback correct">Right: it suggests the close link between the statements and is briefer, so more forcible.</p>
+      <p class="quiz-feedback incorrect">Strunk's reasons are brevity and the way the semicolon signals a close relationship, usually cause or consequence.</p>
+    </div>
+
+
+    <h2>Practice</h2>
+    <ol class="checklist">
+      <li>In a design doc, search for commas followed by <em>it, we, they, this, the</em> and by <em>however, therefore, thus, then</em>.</li>
+      <li>For each hit, ask: could the text before the comma stand alone as a sentence? Could the text after?</li>
+      <li>If both can, fix it with one of the four methods. Choose the method on purpose: name the relation (cause? contrast? sequence?).</li>
+      <li>Find five and paste them in the chat with your fixes.</li>
+    </ol>
+
+    <section class="ask-teacher">
+      Unsure whether something is an independent clause? Paste the sentence and ask: "Is this a splice, and which fix shows the relationship best?" See the <a href="../reference/glossary.html">glossary</a> and the <a href="../reference/rules-cheatsheet.html">rules cheat sheet</a>.
+    </section>
+
+    <nav class="lesson-nav">
+      <a class="nav-prev" href="0002-use-the-active-voice.html" title="Use the active voice">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0004-loose-sentence-chains.html" title="Break up chains of loose sentences">Next</a>
+    </nav>
+  </main>
+  <script src="../assets/copy-button.js"></script>
+  <script src="../assets/quiz.js"></script>
+  <script src="/sandbox/shared/nav.js"></script>
+</body>
+</html>

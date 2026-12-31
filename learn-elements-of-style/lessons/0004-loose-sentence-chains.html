@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 4: Break up chains of loose sentences</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <link rel="stylesheet" href="../assets/copy-button.css">
+</head>
+<body>
+  <main>
+    <nav class="lesson-top-nav">
+      <a class="nav-prev" href="0003-run-on-sentences.html" title="Fix run-on sentences and comma splices">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0005-positive-form.html" title="Put statements in positive form">Next</a>
+    </nav>
+
+    <h1>Lesson 4: Break up chains of loose sentences</h1>
+    <p class="lesson-meta">Time: 12 minutes. Tangible win: turn one "and, so, which" chain into sentences that name each relationship.</p>
+
+    <p>The other kind of "run-on" is the sentence that never stops: clause, <em>and</em> clause, <em>so</em> clause, <em>which</em> clause. Each join is grammatical, but the reader gets no hint of what matters. Strunk calls these loose sentences, and Rule 14 says a series of them is "monotonous and tedious".</p>
+
+    <section class="primary-source">
+      <span class="primary-source-label">Primary source</span>
+      <a href="https://www.gutenberg.org/ebooks/37134">The Elements of Style (1918)</a> — William Strunk Jr. Read Rule 14, "Avoid a succession of loose sentences", and the passage on "and" in Rule 4 (about 4 minutes).
+    </section>
+
+    <h2>The rule</h2>
+    <p>Strunk: a <strong>loose sentence</strong> of this type has two co-ordinate clauses, the second introduced by a conjunction or relative. One is fine; a series is not. His fix is to recast enough of them, "whichever best represent the real relations of the thought."</p>
+    <p>His point about <em>and</em> is the key for technical writing: it is "the least specific of connectives". It says a relation exists without saying which. In a design doc the real relation is usually cause, condition, contrast or sequence, and the reader needs to know.</p>
+
+    <h2>Before and after</h2>
+    <pre><code>Before: one chain
+The service reads events from Kafka, and it writes them to a
+staging table, and then the compactor merges them, so the table
+stays small, but the compactor sometimes lags, which delays queries.
+
+After: relations made explicit
+The service writes Kafka events to a staging table. The compactor
+merges them to keep the table small; when it lags, queries slow down.</code></pre>
+    <p>The rewrite uses a period for a new step, a semicolon for a close consequence, and a <em>when</em> clause for a condition. It is also shorter (see <a href="0001-omit-needless-words.html">Lesson 1</a>).</p>
+
+    <h2>Recast method</h2>
+    <table>
+      <thead><tr><th>Ask of each join</th><th>Replace the connective with</th></tr></thead>
+      <tbody>
+        <tr><td>Is it a reason?</td><td>because / since / as</td></tr>
+        <tr><td>Is it a condition?</td><td>if / when / unless</td></tr>
+        <tr><td>Is it a contrast?</td><td>although / but (new sentence)</td></tr>
+        <tr><td>Is it only the next step?</td><td>a period</td></tr>
+        <tr><td>Is it a close consequence?</td><td>a semicolon</td></tr>
+      </tbody>
+    </table>
+
+    <section class="callout tip">
+      <span class="callout-title">Do not over-correct</span>
+      <p>Strunk warns against making every sentence "too uniformly compact and periodic": an occasional loose sentence gives the reader "a certain relief". Fix chains, not every <em>and</em>.</p>
+    </section>
+
+    <h2>Retrieval check</h2>
+
+    <div class="quiz" data-quiz>
+      <p>Strunk calls 'and' the least specific connective because it:</p>
+      <div class="quiz-options">
+        <button data-correct="true">says a relation exists but not which one.</button>
+        <button data-correct="false">joins clauses that should be split apart.</button>
+        <button data-correct="false">makes sentences longer than needed for clarity.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. It marks that a relation exists without defining it, such as cause or contrast.</p>
+      <p class="quiz-feedback incorrect">Strunk's complaint is vagueness: 'and' does not say whether the link is cause, contrast or sequence.</p>
+    </div>
+
+
+    <div class="quiz" data-quiz>
+      <p>'The job failed, and the alert fired.' If the failure caused the alert, the best recast is:</p>
+      <div class="quiz-options">
+        <button data-correct="true">The job failed; the alert fired in response.</button>
+        <button data-correct="false">The job failed, so then the alert fired.</button>
+        <button data-correct="false">The job failed and then the alert fired.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. A semicolon marks a close link and the added words name the cause.</p>
+      <p class="quiz-feedback incorrect">The first option shows the cause with a semicolon. The others keep the vague chain and add filler.</p>
+    </div>
+
+
+    <div class="quiz" data-quiz>
+      <p>When is a single loose sentence acceptable, per Strunk?</p>
+      <div class="quiz-options">
+        <button data-correct="false">Never, because every sentence must be compact.</button>
+        <button data-correct="true">Occasionally, to relieve an overly formal style.</button>
+        <button data-correct="false">Always, provided every clause uses 'and'.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. Rule 14 targets a series. An occasional loose sentence is fine.</p>
+      <p class="quiz-feedback incorrect">Strunk says an occasional loose sentence prevents the style from becoming too formal.</p>
+    </div>
+
+
+    <h2>Practice</h2>
+    <ol class="checklist">
+      <li>Find a paragraph in a design doc with three or more <em>and / so / but / which</em> joins in a row.</li>
+      <li>Label each join: reason, condition, contrast, step or consequence.</li>
+      <li>Rewrite using the table above. Aim for at least one period, one semicolon and one subordinate clause.</li>
+      <li>Read both versions aloud. Which sounds less sing-song?</li>
+    </ol>
+
+    <section class="ask-teacher">
+      Want to check your recast? Paste the before and after paragraphs and ask: "Do these relations match what I meant, and is the rhythm varied?" Terms are in the <a href="../reference/glossary.html">glossary</a>.
+    </section>
+
+    <nav class="lesson-nav">
+      <a class="nav-prev" href="0003-run-on-sentences.html" title="Fix run-on sentences and comma splices">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0005-positive-form.html" title="Put statements in positive form">Next</a>
+    </nav>
+  </main>
+  <script src="../assets/copy-button.js"></script>
+  <script src="../assets/quiz.js"></script>
+  <script src="/sandbox/shared/nav.js"></script>
+</body>
+</html>

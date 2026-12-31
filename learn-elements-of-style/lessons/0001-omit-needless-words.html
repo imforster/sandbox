@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 1: Omit needless words</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <link rel="stylesheet" href="../assets/copy-button.css">
+</head>
+<body>
+  <main>
+    <nav class="lesson-top-nav">
+      <span class="nav-prev"></span>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0002-use-the-active-voice.html" title="Use the active voice">Next</a>
+    </nav>
+
+    <h1>Lesson 1: Omit needless words</h1>
+    <p class="lesson-meta">Time: 10 minutes. Tangible win: cut one paragraph of your own design doc by a quarter without losing a fact.</p>
+
+    <p>Design docs get skimmed. Every needless word costs a reader's attention and hides the decision you want them to make. Strunk's Rule 13 is the single most useful rule for that job, so we start here.</p>
+
+    <section class="primary-source">
+      <span class="primary-source-label">Primary source</span>
+      <a href="https://www.gutenberg.org/ebooks/37134">The Elements of Style (1918)</a> — William Strunk Jr. Read Rule 13 only, "Omit needless words" (about 3 minutes).
+    </section>
+
+    <h2>The rule</h2>
+    <p>Strunk says a sentence should contain no unnecessary words, "for the same reason that a drawing should have no unnecessary lines and a machine no unnecessary parts." He adds that this does not mean short sentences or no detail: the writer must "make every word tell."</p>
+
+    <h2>Three patterns to hunt</h2>
+    <p>Strunk lists common padded phrases and their short forms. They show up constantly in design docs.</p>
+    <table>
+      <thead><tr><th>Padded</th><th>Tight</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>owing to the fact that</td><td>because</td><td>Strunk, "the fact that"</td></tr>
+        <tr><td>used for fuel purposes</td><td>used for fuel</td><td>Strunk</td></tr>
+        <tr><td>his story is a strange one</td><td>his story is strange</td><td>Strunk</td></tr>
+        <tr><td>Trafalgar, which was Nelson's last battle</td><td>Trafalgar, Nelson's last battle</td><td>Strunk, "who is / which was"</td></tr>
+      </tbody>
+    </table>
+
+    <h2>The same moves in a design doc</h2>
+    <pre><code>Before (29 words)
+Owing to the fact that the query cache is a component which is
+used for caching purposes, it is the case that invalidation is
+performed on every schema change.
+
+After (12 words)
+Because the query cache stores query results, every schema
+change invalidates it.</code></pre>
+    <p>We cut "owing to the fact that", "which is", "purposes" and "it is the case that", and turned "invalidation is performed" into a verb. The facts are unchanged.</p>
+
+    <section class="callout warning">
+      <span class="callout-title">Do not cut meaning</span>
+      <p>Strunk's goal is that every word tells, not fewest words. If cutting removes a fact, a condition or a number, put it back. Details a reader needs are never needless.</p>
+    </section>
+
+    <h2>Retrieval check</h2>
+    <div class="quiz" data-quiz>
+      <p>Which rewrite of "The fact that the migration failed caused a delay" follows Rule 13?</p>
+      <div class="quiz-options">
+        <button data-correct="false">The fact of the migration failing caused a delay.</button>
+        <button data-correct="true">The migration's failure caused a delay.</button>
+        <button data-correct="false">The migration, which failed, caused a delay.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. Strunk turns "the fact that he had not succeeded" into "his failure": swap the clause for a noun.</p>
+      <p class="quiz-feedback incorrect">Strunk's model is "the fact that he had not succeeded" becomes "his failure". Replace the whole clause with a noun: "The migration's failure caused a delay."</p>
+    </div>
+
+    <div class="quiz" data-quiz>
+      <p>Which change would break the rule's intent?</p>
+      <div class="quiz-options">
+        <button data-correct="false">Deleting "in a hasty manner" for "hastily".</button>
+        <button data-correct="false">Deleting "which is" from a clause.</button>
+        <button data-correct="true">Deleting "p99" from "p99 latency doubled".</button>
+      </div>
+      <p class="quiz-feedback correct">Right. "p99" is a fact the reader needs. Needless means carries no information.</p>
+      <p class="quiz-feedback incorrect">The first two are Strunk's own examples. Deleting "p99" removes information, so those words were not needless.</p>
+    </div>
+
+    <h2>Practice</h2>
+    <ol class="checklist">
+      <li>Pick one paragraph from a real design doc or PRD you wrote. Count its words.</li>
+      <li>Search it for: "the fact that", "which is/was", "in order to", "it is the case that", "purposes", and "a ... one".</li>
+      <li>Rewrite it. Re-count. Check every fact survived. Aim for 25% fewer words.</li>
+      <li>Paste before and after to me and ask for a critique.</li>
+    </ol>
+
+    <section class="ask-teacher">
+      Stuck, or unsure whether a cut loses meaning? Paste your before and after paragraphs into the chat and ask: "Did I drop any fact? Which rule applies to what's left?" Your teacher can also explain any term in the <a href="../reference/glossary.html">glossary</a>.
+    </section>
+
+    <nav class="lesson-nav">
+      <span class="nav-prev"></span>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0002-use-the-active-voice.html" title="Use the active voice">Next</a>
+    </nav>
+  </main>
+  <script src="../assets/copy-button.js"></script>
+  <script src="../assets/quiz.js"></script>
+  <script src="/sandbox/shared/nav.js"></script>
+</body>
+</html>

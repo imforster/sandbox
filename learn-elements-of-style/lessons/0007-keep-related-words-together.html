@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 7: Keep related words together</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <link rel="stylesheet" href="../assets/copy-button.css">
+</head>
+<body>
+  <main>
+    <nav class="lesson-top-nav">
+      <a class="nav-prev" href="0006-concrete-language.html" title="Use definite, specific, concrete language">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0008-emphatic-words-at-the-end.html" title="Place the emphatic words at the end">Next</a>
+    </nav>
+
+    <h1>Lesson 7: Keep related words together</h1>
+    <p class="lesson-meta">Time: 12 minutes. Tangible win: fix five sentences where a modifier or clause sits next to the wrong word.</p>
+
+    <p>In English, position carries meaning. When a modifier drifts, the sentence says something you did not intend, and in a design doc that can mean a different requirement. Rule 16 is about word order.</p>
+
+    <section class="primary-source">
+      <span class="primary-source-label">Primary source</span>
+      <a href="https://www.gutenberg.org/ebooks/37134">The Elements of Style (1918)</a> — William Strunk Jr. Read Rule 16, "Keep related words together" (about 5 minutes).
+    </section>
+
+    <h2>The rule</h2>
+    <p>Strunk: "The position of the words in a sentence is the principal means of showing their relationship." Bring together words related in thought, and keep apart those that are not. He gives three working cases.</p>
+
+    <h3>1. Do not split the subject from its verb</h3>
+    <p>If a phrase or clause between them can move to the front, move it. Strunk: <em>Cast iron, when treated in a Bessemer converter, is changed into steel</em> becomes <em>By treatment in a Bessemer converter, cast iron is changed into steel.</em></p>
+    <pre><code>Before: The scheduler, when the queue holds more than 1,000 jobs, pauses intake.
+After:  When the queue holds more than 1,000 jobs, the scheduler pauses intake.</code></pre>
+
+    <h3>2. Put a relative pronoun right after its antecedent</h3>
+    <p>Strunk: <em>He wrote three articles about his adventures in Spain, which were published in Harper's</em> is rewritten so "which" has no wrong noun to attach to. In a design doc:</p>
+    <pre><code>Before: The job reads the config in the repo, which was changed last week.
+        (Which changed: the config, or the repo?)
+After:  The job reads the config, which was changed last week, from the repo.</code></pre>
+
+    <h3>3. Put each modifier next to the word it modifies</h3>
+    <p>Strunk: <em>He only found two mistakes</em> becomes <em>He found only two mistakes.</em> The same trap with "only", "all", "also" and "almost" is everywhere in requirements:</p>
+    <pre><code>Before: The job only retries failed tasks.   (It does nothing else?)
+After:  The job retries only failed tasks.   (It skips the succeeded ones.)</code></pre>
+
+    <section class="callout">
+      <span class="callout-title">When interruption is fine</span>
+      <p>Strunk says the objection "does not hold" when the interruption is only a relative clause or an apposition, or when it is a deliberate way of creating suspense.</p>
+    </section>
+
+    <h2>Retrieval check</h2>
+
+    <div class="quiz" data-quiz>
+      <p>Which sentence says that the tool skips tasks that already succeeded?</p>
+      <div class="quiz-options">
+        <button data-correct="true">The tool retries only failed tasks.</button>
+        <button data-correct="false">Only the tool retries failed tasks.</button>
+        <button data-correct="false">The tool only retries failed tasks.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. 'Only' sits directly before the words it limits.</p>
+      <p class="quiz-feedback incorrect">Placing 'only' immediately before 'failed tasks' limits the retries to failed tasks. The other positions limit something else.</p>
+    </div>
+
+
+    <div class="quiz" data-quiz>
+      <p>In 'The API returns the record from the cache, which is now stale', what does 'which' most likely modify?</p>
+      <div class="quiz-options">
+        <button data-correct="false">the API only, since it is the subject.</button>
+        <button data-correct="false">the cache only, since it is nearest.</button>
+        <button data-correct="true">the record, but a reader may take it as the cache.</button>
+      </div>
+      <p class="quiz-feedback correct">Right: it is ambiguous. Strunk wants the relative right after its antecedent, so move or split it.</p>
+      <p class="quiz-feedback incorrect">The pronoun can attach to more than one noun. Strunk's rule: place it right after the word it refers to.</p>
+    </div>
+
+
+    <div class="quiz" data-quiz>
+      <p>Which fix follows Strunk's first case (subject and verb)?</p>
+      <div class="quiz-options">
+        <button data-correct="false">Delete the interrupting clause entirely.</button>
+        <button data-correct="true">Move the interrupting clause to the sentence start.</button>
+        <button data-correct="false">Put the interrupting clause in brackets.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. 'The subject and the principal verb should not, as a rule, be separated by a phrase or clause that can be transferred to the beginning.'</p>
+      <p class="quiz-feedback incorrect">Strunk says to transfer the interrupting phrase to the beginning, not delete it.</p>
+    </div>
+
+
+    <h2>Practice</h2>
+    <ol class="checklist">
+      <li>Search a doc for "only", "almost", "also", "all", "both", and for ", which".</li>
+      <li>For each, check the word right next to it. Is that what it modifies?</li>
+      <li>Check any sentence where more than eight words separate the subject from its verb.</li>
+      <li>Fix five and paste them in the chat.</li>
+    </ol>
+
+    <section class="ask-teacher">
+      If a sentence reads two ways, paste it and ask: "What are the possible readings, and which word order picks mine?" Terms: <a href="../reference/glossary.html">glossary</a>.
+    </section>
+
+    <nav class="lesson-nav">
+      <a class="nav-prev" href="0006-concrete-language.html" title="Use definite, specific, concrete language">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0008-emphatic-words-at-the-end.html" title="Place the emphatic words at the end">Next</a>
+    </nav>
+  </main>
+  <script src="../assets/copy-button.js"></script>
+  <script src="../assets/quiz.js"></script>
+  <script src="/sandbox/shared/nav.js"></script>
+</body>
+</html>

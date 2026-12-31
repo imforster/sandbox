@@ -272,6 +272,7 @@
       { text: 'Cloudflare Workers', href: '/sandbox/learn-cloudflare/' },
       { text: 'Codex', href: '/sandbox/learn-codex/' },
       { text: 'Devin', href: '/sandbox/learn-devin/' },
+      { text: 'Elements of Style', href: '/sandbox/learn-elements-of-style/' },
       { text: 'Flink Connectors', href: '/sandbox/learn-flink-connectors/' },
       { text: 'Fullstack Agent', href: '/sandbox/learn-fullstack-agent/' },
       { text: 'Graphify', href: '/sandbox/learn-graphify/' },

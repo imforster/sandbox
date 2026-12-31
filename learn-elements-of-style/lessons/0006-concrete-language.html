@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 6: Use definite, specific, concrete language</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <link rel="stylesheet" href="../assets/copy-button.css">
+</head>
+<body>
+  <main>
+    <nav class="lesson-top-nav">
+      <a class="nav-prev" href="0005-positive-form.html" title="Put statements in positive form">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0007-keep-related-words-together.html" title="Keep related words together">Next</a>
+    </nav>
+
+    <h1>Lesson 6: Use definite, specific, concrete language</h1>
+    <p class="lesson-meta">Time: 12 minutes. Tangible win: replace five vague claims in a design doc with testable ones.</p>
+
+    <p>"The system should be fast" cannot be reviewed, tested or disagreed with. Rule 12 is the rule that turns requirements into something a team can check.</p>
+
+    <section class="primary-source">
+      <span class="primary-source-label">Primary source</span>
+      <a href="https://www.gutenberg.org/ebooks/37134">The Elements of Style (1918)</a> — William Strunk Jr. Read Rule 12, "Use definite, specific, concrete language" (about 5 minutes; skip the Browning quotations if short on time).
+    </section>
+
+    <h2>The rule</h2>
+    <p>Strunk: "Prefer the specific to the general, the definite to the vague, the concrete to the abstract." His pair: <em>A period of unfavorable weather set in</em> becomes <em>It rained every day for a week.</em> And for exposition: "even when he is dealing with general principles, he must give particular instances of their application."</p>
+
+    <h2>Vague to testable (illustrative numbers)</h2>
+    <table>
+      <thead><tr><th>Vague</th><th>Specific</th></tr></thead>
+      <tbody>
+        <tr><td>The service should be fast.</td><td>The service returns 99% of queries in under 200 ms at 1,000 requests per second.</td></tr>
+        <tr><td>This improves reliability.</td><td>This cuts failed nightly compactions from about five a week to fewer than one.</td></tr>
+        <tr><td>It handles large tables.</td><td>It handles tables up to 10 TB.</td></tr>
+        <tr><td>Some customers will be affected.</td><td>Customers on the legacy connector (about 40 accounts) will be affected.</td></tr>
+      </tbody>
+    </table>
+
+    <section class="callout warning">
+      <span class="callout-title">Do not invent precision</span>
+      <p>If you do not know the number, do not make one up. Write what you do know and mark the gap: "Target p99 latency: TBD, measure on the current build first." A named unknown is more useful than a fake figure, and it goes on the open-questions list.</p>
+    </section>
+
+    <h2>Retrieval check</h2>
+
+    <div class="quiz" data-quiz>
+      <p>Which requirement is the most testable?</p>
+      <div class="quiz-options">
+        <button data-correct="true">The import finishes 1 GB in under a minute.</button>
+        <button data-correct="false">The import must not slow down queries.</button>
+        <button data-correct="false">The import must be reasonably quick.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. A reviewer can run it and see pass or fail.</p>
+      <p class="quiz-feedback incorrect">Only the third has a figure and a unit that can fail. 'Reasonably quick' and 'not slow down' leave the reader to guess.</p>
+    </div>
+
+
+    <div class="quiz" data-quiz>
+      <p>Strunk's 'It rained every day for a week' beats 'A period of unfavorable weather set in' because:</p>
+      <div class="quiz-options">
+        <button data-correct="false">it avoids using any verbs in the past.</button>
+        <button data-correct="true">it shows the reader the facts directly.</button>
+        <button data-correct="false">it uses fewer syllables in the phrase.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. Concrete details let the reader picture the event without translating an abstraction.</p>
+      <p class="quiz-feedback incorrect">Strunk's point is definiteness: the specific version gives the actual facts, not a label for them.</p>
+    </div>
+
+
+    <div class="quiz" data-quiz>
+      <p>You do not yet know the target latency. The best move is:</p>
+      <div class="quiz-options">
+        <button data-correct="true">write 'TBD' and add an open question.</button>
+        <button data-correct="false">state a plausible figure to keep moving.</button>
+        <button data-correct="false">write 'fast' and refine later in review.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. A named unknown is honest and actionable.</p>
+      <p class="quiz-feedback incorrect">A guessed figure can be mistaken for a decision, and 'fast' cannot be tested. Mark the gap explicitly.</p>
+    </div>
+
+
+    <h2>Practice</h2>
+    <ol class="checklist">
+      <li>Search for "fast", "scalable", "robust", "improve", "large", "some", "better", "significantly".</li>
+      <li>For each, ask: how would a reviewer check this? What number, name or example would they use?</li>
+      <li>Replace it, or mark it TBD with an owner.</li>
+      <li>Paste five before and after pairs in the chat.</li>
+    </ol>
+
+    <section class="ask-teacher">
+      Stuck on a vague word? Ask: "How would I measure <em>robust</em> for this system?" Terms: <a href="../reference/glossary.html">glossary</a>.
+    </section>
+
+    <nav class="lesson-nav">
+      <a class="nav-prev" href="0005-positive-form.html" title="Put statements in positive form">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0007-keep-related-words-together.html" title="Keep related words together">Next</a>
+    </nav>
+  </main>
+  <script src="../assets/copy-button.js"></script>
+  <script src="../assets/quiz.js"></script>
+  <script src="/sandbox/shared/nav.js"></script>
+</body>
+</html>

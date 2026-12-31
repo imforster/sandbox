@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 16: In summaries, keep to one tense</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <link rel="stylesheet" href="../assets/copy-button.css">
+</head>
+<body>
+  <main>
+    <nav class="lesson-top-nav">
+      <a class="nav-prev" href="0015-one-paragraph-one-topic.html" title="Make the paragraph the unit of composition">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <span class="nav-next"></span>
+    </nav>
+
+    <h1>Lesson 16: In summaries, keep to one tense</h1>
+    <p class="lesson-meta">Time: 10 minutes. Tangible win: summarise a prior doc or meeting in one tense, naming the source once.</p>
+
+    <p>Design docs summarise a lot: prior RFCs, competing tools, incident timelines, meeting outcomes. Switching tense in the middle makes the writer seem unsure. Rule 17 gives a way to stay steady.</p>
+
+    <section class="primary-source">
+      <span class="primary-source-label">Primary source</span>
+      <a href="https://www.gutenberg.org/ebooks/37134">The Elements of Style (1918)</a> — William Strunk Jr. Read Rule 17 (about 4 minutes).
+    </section>
+
+    <h2>The rule</h2>
+    <p>Strunk wrote about summarising drama, poems and novels, but the principle carries over: "whichever tense the writer chooses, he should use throughout. Shifting from one tense to the other gives the appearance of uncertainty and irresolution (compare Rule 15)." He prefers the present for summaries, with earlier action in the perfect ("has been compelled"). Past tense inside indirect speech stays past: <em>The Friar confesses that it was he who married them.</em></p>
+    <p>His second point: do not intersperse "he said", "the author also thinks" and the like. "He should indicate clearly at the outset, once for all, that what follows is summary, and then waste no words in repeating the notification."</p>
+    <p><em>Note: applying a rule written for literature to engineering docs is an extension, not Strunk's own example.</em></p>
+
+    <h2>Before and after</h2>
+    <pre><code>Before: The RFC proposed event triggers. It said the old scheduler is
+slow, and then it went on to argue that events were cheaper. The
+author also thought operations would get simpler.
+
+After:  The RFC proposes event triggers. It argues that the old
+scheduler delays starts, that events cost less to run, and that
+operations become simpler.</code></pre>
+    <p>Source named once in the first sentence; tense held; attribution tags cut (which also helps <a href="0001-omit-needless-words.html">Lesson 1</a>).</p>
+
+    <section class="callout">
+      <span class="callout-title">A working convention for design docs</span>
+      <p>Use present tense for how the system and the proposal work. Use past tense for what happened (an incident timeline). Within one summary or one timeline, do not mix.</p>
+    </section>
+
+    <h2>Retrieval check</h2>
+
+    <div class="quiz" data-quiz>
+      <p>Which summary keeps to one tense?</p>
+      <div class="quiz-options">
+        <button data-correct="false">The memo notes the risk and then said costs were low.</button>
+        <button data-correct="false">The memo noted the risk and says costs were low.</button>
+        <button data-correct="true">The memo notes the risk and says costs are low.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. Both verbs are present.</p>
+      <p class="quiz-feedback incorrect">Only the second has all verbs in the same tense; the others shift mid-sentence.</p>
+    </div>
+
+
+    <div class="quiz" data-quiz>
+      <p>Per Strunk, how should you show whose view is being summarised?</p>
+      <div class="quiz-options">
+        <button data-correct="false">Avoid naming the source in a summary at all.</button>
+        <button data-correct="true">Say so once at the start, then stop repeating it.</button>
+        <button data-correct="false">Repeat 'the author says' before every claim.</button>
+      </div>
+      <p class="quiz-feedback correct">Right: indicate once and for all that what follows is a summary.</p>
+      <p class="quiz-feedback incorrect">Strunk says to avoid intercalating 'he said' and the like; make it clear at the outset, once.</p>
+    </div>
+
+
+    <div class="quiz" data-quiz>
+      <p>In a present-tense summary, how does Strunk express earlier action?</p>
+      <div class="quiz-options">
+        <button data-correct="true">With the perfect tense.</button>
+        <button data-correct="false">With the simple past.</button>
+        <button data-correct="false">With the future tense.</button>
+      </div>
+      <p class="quiz-feedback correct">Right: present summary, earlier action in the perfect.</p>
+      <p class="quiz-feedback incorrect">Strunk: if the summary is in the present tense, antecedent action should be expressed by the perfect.</p>
+    </div>
+
+
+    <h2>Practice</h2>
+    <ol class="checklist">
+      <li>Choose a summary in a doc: prior art, a meeting recap or an incident timeline.</li>
+      <li>Underline every verb. Do they all share one tense (apart from earlier action and quoted speech)?</li>
+      <li>Delete "he said", "the team also felt" and similar tags after the first mention.</li>
+      <li>Paste your before and after in the chat.</li>
+    </ol>
+
+    <section class="ask-teacher">
+      Not sure which tense suits a section? Ask: "Is this describing the design, or recounting what happened, and which tense does that call for?" Terms: <a href="../reference/glossary.html">glossary</a>.
+    </section>
+
+    <nav class="lesson-nav">
+      <a class="nav-prev" href="0015-one-paragraph-one-topic.html" title="Make the paragraph the unit of composition">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <span class="nav-next"></span>
+    </nav>
+  </main>
+  <script src="../assets/copy-button.js"></script>
+  <script src="../assets/quiz.js"></script>
+  <script src="/sandbox/shared/nav.js"></script>
+</body>
+</html>
