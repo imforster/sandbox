@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 2: Use the active voice</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <link rel="stylesheet" href="../assets/copy-button.css">
+</head>
+<body>
+  <main>
+    <nav class="lesson-top-nav">
+      <a class="nav-prev" href="0001-omit-needless-words.html" title="Omit needless words">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0003-run-on-sentences.html" title="Fix run-on sentences and comma splices">Next</a>
+    </nav>
+
+    <h1>Lesson 2: Use the active voice</h1>
+    <p class="lesson-meta">Time: 10 minutes. Tangible win: rewrite five passive sentences from a design doc so each names who does what.</p>
+
+    <p>Design docs record decisions and responsibilities. Passive sentences hide both: "The cache will be invalidated" does not say by what, or when, or who owns it. Rule 10 fixes that, and it also saves words, which builds on <a href="0001-omit-needless-words.html">Lesson 1</a>.</p>
+
+    <section class="primary-source">
+      <span class="primary-source-label">Primary source</span>
+      <a href="https://www.gutenberg.org/ebooks/37134">The Elements of Style (1918)</a> — William Strunk Jr. Read Rule 10, "Use the active voice" (about 4 minutes).
+    </section>
+
+    <h2>What the rule says</h2>
+    <p>Strunk calls the active voice "more direct and vigorous than the passive". His sharpest point is that cutting the agent from a passive makes it indefinite: in "My first visit to Boston will always be remembered," we cannot tell whether the writer or the world does the remembering. That is the design-doc problem exactly.</p>
+    <p>He also says the passive is not banned. It is "frequently convenient and sometimes necessary", for example when the thing acted on is the topic of the paragraph.</p>
+
+    <h2>Three patterns to hunt</h2>
+    <table>
+      <thead><tr><th>Pattern</th><th>Design-doc example</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>Agent missing</td><td>The table will be compacted nightly.</td><td>The scheduler compacts the table nightly.</td></tr>
+        <tr><td>Noun holds the action (Strunk's "A survey of this region was made")</td><td>Validation of the config is performed at startup.</td><td>The server validates the config at startup.</td></tr>
+        <tr><td>"There is/are" opener</td><td>There are three retries that are attempted on failure.</td><td>The client retries three times on failure.</td></tr>
+      </tbody>
+    </table>
+
+    <section class="callout tip">
+      <span class="callout-title">Find the missing agent</span>
+      <p>Add "by whom?" to the end of any passive sentence. If you cannot answer, you have found a gap in the design, not only in the prose. Write it into the doc as an open question.</p>
+    </section>
+
+    <section class="callout warning">
+      <span class="callout-title">Keep the passive when it fits</span>
+      <p>"Events are retained for 30 days" is fine if the retention policy is the topic and the actor does not matter. Strunk's test: which word should be the subject of the sentence?</p>
+    </section>
+
+    <h2>Retrieval check</h2>
+    <div class="quiz" data-quiz>
+      <p>Which rewrite of "Access is granted to users by the gateway" follows Rule 10?</p>
+      <div class="quiz-options">
+        <button data-correct="false">The gateway has granted access to users.</button>
+        <button data-correct="true">The gateway grants users access to it.</button>
+        <button data-correct="false">Access gets granted to users by gateways.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. The doer (gateway) is the subject and the verb "grants" carries the action.</p>
+      <p class="quiz-feedback incorrect">Only one option makes the gateway the subject of an active verb. "Gets granted" is still passive, and "has granted" changes the tense without removing the problem of what the gateway does.</p>
+    </div>
+
+    <div class="quiz" data-quiz>
+      <p>Strunk's example "A survey of this region was made in 1900" is weak mainly because:</p>
+      <div class="quiz-options">
+        <button data-correct="false">the sentence is longer than it needs to be.</button>
+        <button data-correct="true">a noun carries the action, so the verb does nothing.</button>
+        <button data-correct="false">the date is placed at the end of the line.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. "Survey" is the action, but it sits in a noun; "was made" is empty. "This region was surveyed in 1900" puts the action in the verb.</p>
+      <p class="quiz-feedback incorrect">Strunk names this fault directly: the noun "survey" expresses the whole action, leaving the verb "was made" nothing to do.</p>
+    </div>
+
+    <div class="quiz" data-quiz>
+      <p>When is the passive the better choice, per Strunk?</p>
+      <div class="quiz-options">
+        <button data-correct="false">When the doer is unknown to everyone.</button>
+        <button data-correct="false">When the sentence would otherwise run long.</button>
+        <button data-correct="true">When the thing acted on is the paragraph's topic.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. His Restoration dramatists example: the right voice is whichever makes the topic the subject.</p>
+      <p class="quiz-feedback incorrect">Strunk's test is which word should be the subject. When the paragraph is about the thing acted on, making it the subject can require the passive.</p>
+    </div>
+
+    <h2>Practice</h2>
+    <ol class="checklist">
+      <li>Open a design doc you wrote. Search for "is/are/was/were/will be/been" followed by a past participle ("-ed").</li>
+      <li>Collect five passive sentences. For each, ask "by whom?"</li>
+      <li>Rewrite each with the doer as the subject. If you cannot name the doer, add it to the doc's open questions.</li>
+      <li>Keep one passive on purpose and write down why (Strunk's topic test).</li>
+      <li>Paste your five before and after pairs into the chat for critique.</li>
+    </ol>
+
+    <section class="ask-teacher">
+      Not sure whether a passive is justified, or who the doer is? Paste the sentence and its paragraph into the chat and ask: "Is the passive right here, and if not, what is the agent?" Terms are in the <a href="../reference/glossary.html">glossary</a>.
+    </section>
+
+    <nav class="lesson-nav">
+      <a class="nav-prev" href="0001-omit-needless-words.html" title="Omit needless words">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0003-run-on-sentences.html" title="Fix run-on sentences and comma splices">Next</a>
+    </nav>
+  </main>
+  <script src="../assets/copy-button.js"></script>
+  <script src="../assets/quiz.js"></script>
+  <script src="/sandbox/shared/nav.js"></script>
+</body>
+</html>

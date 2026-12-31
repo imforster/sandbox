@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 12: Enclose parenthetic expressions between commas</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <link rel="stylesheet" href="../assets/copy-button.css">
+</head>
+<body>
+  <main>
+    <nav class="lesson-top-nav">
+      <a class="nav-prev" href="0011-possessives-and-series.html" title="Possessives and series">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0013-sentence-fragments.html" title="Do not break sentences in two">Next</a>
+    </nav>
+
+    <h1>Lesson 12: Enclose parenthetic expressions between commas</h1>
+    <p class="lesson-meta">Time: 12 minutes. Tangible win: decide in each sentence whether a clause identifies the noun or only adds to it, and punctuate to match.</p>
+
+    <p>Commas around an aside tell the reader "this is extra". Commas missing tell the reader "this is essential". Getting that signal right changes meaning, which matters in specs: "tables that fail" and "tables, which fail" are different requirements.</p>
+
+    <section class="primary-source">
+      <span class="primary-source-label">Primary source</span>
+      <a href="https://www.gutenberg.org/ebooks/37134">The Elements of Style (1918)</a> — William Strunk Jr. Read Rule 3 (about 6 minutes). Strunk calls it "difficult to apply"; read the restrictive and non-restrictive examples twice.
+    </section>
+
+    <h2>The rule</h2>
+    <p>Strunk: "Enclose parenthetic expressions between commas": <em>The best way to see a country, unless you are pressed for time, is to travel on foot.</em> If the interruption is slight you may omit commas, "but whether the interruption be slight or considerable, he must never insert one comma and omit the other."</p>
+    <pre><code>Wrong: The coordinator, which holds the lock schedules jobs.
+Wrong: The coordinator which holds the lock, schedules jobs.
+Right: The coordinator, which holds the lock, schedules jobs.</code></pre>
+
+    <h2>Restrictive or not?</h2>
+    <p>Strunk's test: does the clause "serve to identify or define the antecedent noun"? If yes, it is restrictive and takes no commas. If the noun is already identified and the clause only supplements it, the clause is non-restrictive and takes commas. His pair: <em>The audience, which had at first been indifferent, became more and more interested</em> (the audience is already known) against <em>The candidate who best meets these requirements will obtain the place</em> (the clause picks the candidate).</p>
+    <table>
+      <thead><tr><th>Sentence</th><th>Clause identifies?</th></tr></thead>
+      <tbody>
+        <tr><td>Postgres, which we already run, is the metadata store.</td><td>No. "Postgres" is already identified; the clause adds a fact. Commas.</td></tr>
+        <tr><td>Tables that lack a primary key are skipped.</td><td>Yes. It says which tables. No commas.</td></tr>
+        <tr><td>Tables, which lack a primary key, are skipped.</td><td>Reads as "all tables lack one". Probably a bug.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Always parenthetic, per Strunk</h2>
+    <ul>
+      <li>The year in a date, and the day of the month after the weekday: <em>April 6, 2017</em>; <em>Monday, November 11, 1918</em>. Design docs: "On March 3, 2026, the migration ran."</li>
+      <li>The abbreviations <em>etc.</em> and <em>jr.</em></li>
+      <li>Non-restrictive relative clauses.</li>
+    </ul>
+    <p>If a conjunction comes before the aside, "place the first comma before the conjunction, not after it": <em>He saw us coming, and unaware that we had learned of his treachery, greeted us with a smile.</em></p>
+
+    <section class="callout warning">
+      <span class="callout-title">Do not confuse with Rule 5</span>
+      <p>Commas set off asides, not whole independent clauses. See <a href="0003-run-on-sentences.html">Lesson 3</a>.</p>
+    </section>
+
+    <h2>Retrieval check</h2>
+
+    <div class="quiz" data-quiz>
+      <p>Which sentence is punctuated correctly?</p>
+      <div class="quiz-options">
+        <button data-correct="false">The config file, which the operator edits is reloaded hourly.</button>
+        <button data-correct="false">The config file which the operator edits, is reloaded hourly.</button>
+        <button data-correct="true">The config file, which the operator edits, is reloaded hourly.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. An aside takes a comma at both ends. Strunk: never one comma without the other.</p>
+      <p class="quiz-feedback incorrect">Only the third encloses the clause with a pair of commas. The others have one comma only, which Strunk calls indefensible.</p>
+    </div>
+
+
+    <div class="quiz" data-quiz>
+      <p>In which sentence should the clause NOT be set off by commas?</p>
+      <div class="quiz-options">
+        <button data-correct="false">Postgres, which we already run, is our metadata store.</button>
+        <button data-correct="true">Tables that lack a primary key are skipped.</button>
+        <button data-correct="false">The coordinator, which holds the lock, schedules jobs.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. The clause identifies which tables, so it is restrictive.</p>
+      <p class="quiz-feedback incorrect">In the first and third, the noun is already identified and the clause only adds a fact. In the second, the clause says which tables.</p>
+    </div>
+
+
+    <div class="quiz" data-quiz>
+      <p>Which date is punctuated per Strunk?</p>
+      <div class="quiz-options">
+        <button data-correct="false">On March 3, 2026 the migration ran.</button>
+        <button data-correct="false">On March, 3 2026, the migration ran.</button>
+        <button data-correct="true">On March 3, 2026, the migration ran.</button>
+      </div>
+      <p class="quiz-feedback correct">Right: the year is parenthetic, so a comma goes before and after it.</p>
+      <p class="quiz-feedback incorrect">Strunk treats the year as parenthetic, enclosed by commas. Only the first sentence does that.</p>
+    </div>
+
+
+    <h2>Practice</h2>
+    <ol class="checklist">
+      <li>Search for ", which" and " which ". Does the clause only add a fact, or does it say which thing?</li>
+      <li>Search for sentences with a single comma around an aside. Add the missing one.</li>
+      <li>Check dates and "etc." for the pair of commas.</li>
+      <li>Paste five sentences you changed in the chat.</li>
+    </ol>
+
+    <section class="ask-teacher">
+      Torn on restrictive versus non-restrictive? Paste the sentence and ask: "If I drop this clause, does the noun still point to the same thing?" Terms: <a href="../reference/glossary.html">glossary</a>.
+    </section>
+
+    <nav class="lesson-nav">
+      <a class="nav-prev" href="0011-possessives-and-series.html" title="Possessives and series">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0013-sentence-fragments.html" title="Do not break sentences in two">Next</a>
+    </nav>
+  </main>
+  <script src="../assets/copy-button.js"></script>
+  <script src="../assets/quiz.js"></script>
+  <script src="/sandbox/shared/nav.js"></script>
+</body>
+</html>

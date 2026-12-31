@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 5: Put statements in positive form</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <link rel="stylesheet" href="../assets/copy-button.css">
+</head>
+<body>
+  <main>
+    <nav class="lesson-top-nav">
+      <a class="nav-prev" href="0004-loose-sentence-chains.html" title="Break up chains of loose sentences">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0006-concrete-language.html" title="Use definite, specific, concrete language">Next</a>
+    </nav>
+
+    <h1>Lesson 5: Put statements in positive form</h1>
+    <p class="lesson-meta">Time: 10 minutes. Tangible win: turn five hedged or negative sentences into definite assertions.</p>
+
+    <p>Reviewers decide faster when your doc says what is true, not what is not false. Rule 11 targets the hedge: "does not handle", "is not unlikely", "may possibly". It builds on <a href="0001-omit-needless-words.html">Lesson 1</a>, because positive statements are also shorter.</p>
+
+    <section class="primary-source">
+      <span class="primary-source-label">Primary source</span>
+      <a href="https://www.gutenberg.org/ebooks/37134">The Elements of Style (1918)</a> — William Strunk Jr. Read Rule 11, "Put statements in positive form" (about 3 minutes).
+    </section>
+
+    <h2>The rule</h2>
+    <p>Strunk: "Make definite assertions. Avoid tame, colorless, hesitating, non-committal language. Use the word <em>not</em> as a means of denial or in antithesis, never as a means of evasion." Readers, he says, are "dissatisfied with being told only what is not; he wishes to be told what is."</p>
+
+    <h2>Strunk's pairs, and ours</h2>
+    <table>
+      <thead><tr><th>Negative or hedged</th><th>Positive</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>did not remember</td><td>forgot</td><td>Strunk</td></tr>
+        <tr><td>did not pay any attention to</td><td>ignored</td><td>Strunk</td></tr>
+        <tr><td>The retry logic does not work well under load.</td><td>The retry logic drops requests under load.</td><td>Design doc</td></tr>
+        <tr><td>We did not choose Kafka because it is not simple to run.</td><td>We rejected Kafka because it is hard to run.</td><td>Design doc</td></tr>
+        <tr><td>The proposal does not say much about cost.</td><td>The proposal omits cost estimates.</td><td>Design doc</td></tr>
+      </tbody>
+    </table>
+    <p>Note that the positive form is nearly always more specific. Strunk's example of the vague negative ends with "the corrected version, consequently, is simply a guess at the writer's intention": hedging hides what you meant.</p>
+
+    <section class="callout tip">
+      <span class="callout-title">Keep the honest "not"</span>
+      <p>Strunk keeps <em>not</em> for denial and contrast: "Not charity, but simple justice." A design doc's <strong>Non-goals</strong> section is exactly that: "The service does not store payment data" is a clear denial, not an evasion. Test: does the negative rule something out precisely, or does it dodge naming what happens?</p>
+    </section>
+
+    <h2>Retrieval check</h2>
+
+    <div class="quiz" data-quiz>
+      <p>Which rewrite of 'The migration plan does not consider rollback' is in positive form?</p>
+      <div class="quiz-options">
+        <button data-correct="false">The migration plan seems to skip some rollback.</button>
+        <button data-correct="false">The migration plan has not much on rollback.</button>
+        <button data-correct="true">The migration plan omits any rollback step.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. 'Omits' states the fact. The other options hedge or stay negative.</p>
+      <p class="quiz-feedback incorrect">Only one option makes a definite assertion. 'Seems to' and 'has not much' both hedge, as Strunk warns.</p>
+    </div>
+
+
+    <div class="quiz" data-quiz>
+      <p>According to Strunk, 'not' is correctly used to:</p>
+      <div class="quiz-options">
+        <button data-correct="true">deny a claim or set up a contrast.</button>
+        <button data-correct="false">avoid naming what actually happened.</button>
+        <button data-correct="false">soften a claim you cannot support.</button>
+      </div>
+      <p class="quiz-feedback correct">Right: denial or antithesis. Evasion is the misuse.</p>
+      <p class="quiz-feedback incorrect">Strunk's wording: 'as a means of denial or in antithesis, never as a means of evasion.'</p>
+    </div>
+
+
+    <div class="quiz" data-quiz>
+      <p>Which line should keep its negative form?</p>
+      <div class="quiz-options">
+        <button data-correct="false">The design is not unlike the existing scheduler.</button>
+        <button data-correct="true">Non-goal: we will not support multi-region failover.</button>
+        <button data-correct="false">The cache is not very reliable under heavy load.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. A non-goal denies a scope claim precisely.</p>
+      <p class="quiz-feedback incorrect">The second and third are evasions: they avoid saying what happens. The first is a precise denial that sets scope.</p>
+    </div>
+
+
+    <h2>Practice</h2>
+    <ol class="checklist">
+      <li>Search a design doc for "not", "no longer", "doesn't", "isn't", "seems to", "may possibly", "somewhat".</li>
+      <li>For each hit, ask: what is actually true? Say that.</li>
+      <li>Keep negatives only for non-goals and genuine contrasts.</li>
+      <li>Paste five before and after pairs in the chat.</li>
+    </ol>
+
+    <section class="ask-teacher">
+      Not sure which hedges you are entitled to? Ask: "I am genuinely uncertain here; how do I say so definitely?" The usual answer is to state what you know and mark the unknown as an open question. Terms: <a href="../reference/glossary.html">glossary</a>.
+    </section>
+
+    <nav class="lesson-nav">
+      <a class="nav-prev" href="0004-loose-sentence-chains.html" title="Break up chains of loose sentences">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0006-concrete-language.html" title="Use definite, specific, concrete language">Next</a>
+    </nav>
+  </main>
+  <script src="../assets/copy-button.js"></script>
+  <script src="../assets/quiz.js"></script>
+  <script src="/sandbox/shared/nav.js"></script>
+</body>
+</html>

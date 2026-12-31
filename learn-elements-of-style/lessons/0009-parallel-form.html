@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 9: Express co-ordinate ideas in similar form</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <link rel="stylesheet" href="../assets/copy-button.css">
+</head>
+<body>
+  <main>
+    <nav class="lesson-top-nav">
+      <a class="nav-prev" href="0008-emphatic-words-at-the-end.html" title="Place the emphatic words at the end">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0010-paragraphs-and-topic-sentences.html" title="Begin each paragraph with a topic sentence">Next</a>
+    </nav>
+
+    <h1>Lesson 9: Express co-ordinate ideas in similar form</h1>
+    <p class="lesson-meta">Time: 10 minutes. Tangible win: make every list and paired phrase in a doc grammatically parallel.</p>
+
+    <p>Design docs are full of lists: goals, requirements, options, risks. If each item has its own grammar, readers cannot scan them. Rule 15 says similar ideas should look similar.</p>
+
+    <section class="primary-source">
+      <span class="primary-source-label">Primary source</span>
+      <a href="https://www.gutenberg.org/ebooks/37134">The Elements of Style (1918)</a> — William Strunk Jr. Read Rule 15, "Express co-ordinate ideas in similar form" (about 4 minutes).
+    </section>
+
+    <h2>The rule</h2>
+    <p>Strunk: "expressions of similar content and function should be outwardly similar. The likeness of form enables the reader to recognize more readily the likeness of content and function." The tempting mistake is to vary form for variety: "he seems unable or afraid to choose one form of expression and hold to it."</p>
+
+    <h2>Three patterns</h2>
+    <h3>Lists</h3>
+    <pre><code>Before                              After
+Goals:                              Goals:
+- Reduce latency                    - Reduce latency
+- Cost cuts                         - Cut cost
+- We want better reliability        - Improve reliability</code></pre>
+
+    <h3>Correlative pairs (both/and, either/or, not only/but also)</h3>
+    <p>Strunk: the same grammatical construction must follow each part. <em>It was both a long ceremony and very tedious</em> becomes <em>The ceremony was both long and tedious.</em></p>
+    <pre><code>Before: The API is both fast and it is easy to adopt.
+After:  The API is both fast and easy to adopt.
+
+Before: We must either migrate the data or we maintain two schemas.
+After:  We must either migrate the data or maintain two schemas.</code></pre>
+
+    <h3>Before and after contrasts</h3>
+    <p>Strunk: <em>Formerly, science was taught by the textbook method; now it is taught by the laboratory method.</em> In a doc: "The old scheduler polls every 10 seconds; the new scheduler subscribes to events."</p>
+
+    <section class="callout tip">
+      <span class="callout-title">Too many parallel items?</span>
+      <p>Strunk's answer: group them, and "apply the principle only within each group. Otherwise he had best avoid difficulty by putting his statements in the form of a table." That is the right call for a long option comparison.</p>
+    </section>
+
+    <h2>Retrieval check</h2>
+
+    <div class="quiz" data-quiz>
+      <p>Which list is parallel?</p>
+      <div class="quiz-options">
+        <button data-correct="true">Add retries; log errors; improve alerts.</button>
+        <button data-correct="false">Adding retries; log errors; alerts improved.</button>
+        <button data-correct="false">Add retries; to log errors; improving alerts.</button>
+      </div>
+      <p class="quiz-feedback correct">Right: each item starts with an imperative verb.</p>
+      <p class="quiz-feedback incorrect">Only the second repeats the same form (verb + object) in every item.</p>
+    </div>
+
+
+    <div class="quiz" data-quiz>
+      <p>Which fixes 'It is both secure and has good speed'?</p>
+      <div class="quiz-options">
+        <button data-correct="true">It is both secure and fast.</button>
+        <button data-correct="false">It is secure and it has good speed.</button>
+        <button data-correct="false">It is both secure and has speed.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. Both parts are adjectives, as Strunk requires after a correlative.</p>
+      <p class="quiz-feedback incorrect">After 'both', each part must be the same kind of word. 'Secure' and 'fast' are both adjectives.</p>
+    </div>
+
+
+    <div class="quiz" data-quiz>
+      <p>Strunk says writers who vary form for its own sake seem:</p>
+      <div class="quiz-options">
+        <button data-correct="true">undecided or timid about their wording.</button>
+        <button data-correct="false">clever and appealing to many readers.</button>
+        <button data-correct="false">likely to write longer paragraphs overall.</button>
+      </div>
+      <p class="quiz-feedback correct">Right: they appear unable or afraid to choose one form and hold to it.</p>
+      <p class="quiz-feedback incorrect">Strunk: 'the writer is undecided or timid; he seems unable or afraid to choose one form of expression and hold to it.'</p>
+    </div>
+
+
+    <h2>Practice</h2>
+    <ol class="checklist">
+      <li>Find every bulleted list in a doc (goals, requirements, risks).</li>
+      <li>Check that each item starts with the same part of speech and has the same structure.</li>
+      <li>Find every "both", "either", "not only": check that the pairs match.</li>
+      <li>Paste a before and after list in the chat.</li>
+    </ol>
+
+    <section class="ask-teacher">
+      Unsure if two phrases match? Ask: "What part of speech is each item, and how do I make them parallel without changing the meaning?" Terms: <a href="../reference/glossary.html">glossary</a>.
+    </section>
+
+    <nav class="lesson-nav">
+      <a class="nav-prev" href="0008-emphatic-words-at-the-end.html" title="Place the emphatic words at the end">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0010-paragraphs-and-topic-sentences.html" title="Begin each paragraph with a topic sentence">Next</a>
+    </nav>
+  </main>
+  <script src="../assets/copy-button.js"></script>
+  <script src="../assets/quiz.js"></script>
+  <script src="/sandbox/shared/nav.js"></script>
+</body>
+</html>

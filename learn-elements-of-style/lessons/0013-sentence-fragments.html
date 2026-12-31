@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 13: Do not break sentences in two</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <link rel="stylesheet" href="../assets/copy-button.css">
+</head>
+<body>
+  <main>
+    <nav class="lesson-top-nav">
+      <a class="nav-prev" href="0012-parenthetic-commas.html" title="Enclose parenthetic expressions between commas">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0014-dangling-phrases.html" title="Make opening phrases refer to the subject">Next</a>
+    </nav>
+
+    <h1>Lesson 13: Do not break sentences in two</h1>
+    <p class="lesson-meta">Time: 10 minutes. Tangible win: find and repair five sentence fragments, and keep one only if the emphasis is earned.</p>
+
+    <p>A fragment is an incomplete sentence punctuated as a complete one. In design docs they creep in as afterthoughts: "Because it is cheaper." Strunk's Rule 6 is short, and is the other half of <a href="0003-run-on-sentences.html">Lesson 3</a>: there you joined too much, here you split too much.</p>
+
+    <section class="primary-source">
+      <span class="primary-source-label">Primary source</span>
+      <a href="https://www.gutenberg.org/ebooks/37134">The Elements of Style (1918)</a> — William Strunk Jr. Read Rule 6 (about 2 minutes).
+    </section>
+
+    <h2>The rule</h2>
+    <p>Strunk: "do not use periods for commas." His examples: <em>I met them on a Cunard liner several years ago. Coming home from Liverpool to New York.</em> "The first period should be replaced by a comma, and the following word begun with a small letter."</p>
+    <pre><code>Before: We chose Postgres. Because it supports transactions.
+After:  We chose Postgres, because it supports transactions.
+
+Before: The design has one drawback. A longer startup time.
+After:  The design has one drawback, a longer startup time.</code></pre>
+
+    <h2>The permitted exception</h2>
+    <p>Strunk allows "an emphatic word or expression" to serve as a sentence: <em>Again and again he called out. No reply.</em> But "the writer must, however, be certain that the emphasis is warranted, and that he will not be suspected of a mere blunder." In a design doc, a deliberate fragment might mark a firm decision: "Retries? None." Use rarely, and never in the same place as a real error.</p>
+
+    <section class="callout tip">
+      <span class="callout-title">Test</span>
+      <p>Read the word group aloud on its own. Does it have a subject and a verb and stand alone? If it starts with "because", "which", "although" or an "-ing" word and has no main verb, it is almost certainly a fragment.</p>
+    </section>
+
+    <section class="callout">
+      <span class="callout-title">Lists and headings</span>
+      <p>Bulleted items and headings are not sentences, and Strunk's rule does not cover them. For list items, the rule to apply is parallel form: <a href="0009-parallel-form.html">Lesson 9</a>.</p>
+    </section>
+
+    <h2>Retrieval check</h2>
+
+    <div class="quiz" data-quiz>
+      <p>Which is a fragment?</p>
+      <div class="quiz-options">
+        <button data-correct="true">Which makes the first request slower.</button>
+        <button data-correct="false">This makes the first request slower.</button>
+        <button data-correct="false">The cache is cleared on every deploy.</button>
+      </div>
+      <p class="quiz-feedback correct">Right. A 'which' clause has no main clause of its own.</p>
+      <p class="quiz-feedback incorrect">The first and third are complete sentences. The second depends on a previous sentence for its subject.</p>
+    </div>
+
+
+    <div class="quiz" data-quiz>
+      <p>How does Strunk fix 'He was an interesting talker. A man who had traveled all over the world'?</p>
+      <div class="quiz-options">
+        <button data-correct="false">Delete the second sentence completely.</button>
+        <button data-correct="false">Add 'there was' before the fragment.</button>
+        <button data-correct="true">Replace the first period with a comma.</button>
+      </div>
+      <p class="quiz-feedback correct">Right: 'do not use periods for commas.'</p>
+      <p class="quiz-feedback incorrect">Strunk's repair is to replace the first period with a comma and begin the next word with a small letter.</p>
+    </div>
+
+
+    <div class="quiz" data-quiz>
+      <p>When may a fragment stand on its own, per Strunk?</p>
+      <div class="quiz-options">
+        <button data-correct="false">When the sentence before it is long.</button>
+        <button data-correct="false">When the doc is informal and short.</button>
+        <button data-correct="true">When the emphasis is clearly warranted.</button>
+      </div>
+      <p class="quiz-feedback correct">Right, and only if you will not be suspected of a blunder.</p>
+      <p class="quiz-feedback incorrect">Strunk allows an emphatic word or expression, but the writer must be certain the emphasis is warranted.</p>
+    </div>
+
+
+    <h2>Practice</h2>
+    <ol class="checklist">
+      <li>Search a doc for sentences that begin with "Because", "Which", "While", "Although", "Including", "Especially", and words ending in "-ing".</li>
+      <li>For each, check the sentence before: could the fragment join it with a comma?</li>
+      <li>Keep at most one deliberate fragment per document and note why.</li>
+      <li>Paste three repairs in the chat.</li>
+    </ol>
+
+    <section class="ask-teacher">
+      Unsure if a group of words is a sentence? Paste it and ask: "What is the subject and the main verb here?" Terms: <a href="../reference/glossary.html">glossary</a>.
+    </section>
+
+    <nav class="lesson-nav">
+      <a class="nav-prev" href="0012-parenthetic-commas.html" title="Enclose parenthetic expressions between commas">Previous</a>
+      <a class="nav-home" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All Lessons</a>
+      <a class="nav-next" href="0014-dangling-phrases.html" title="Make opening phrases refer to the subject">Next</a>
+    </nav>
+  </main>
+  <script src="../assets/copy-button.js"></script>
+  <script src="../assets/quiz.js"></script>
+  <script src="/sandbox/shared/nav.js"></script>
+</body>
+</html>
